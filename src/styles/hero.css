@@ -1,0 +1,377 @@
+/* ———————————————————————— 00 · Hero ———————————————————————— */
+.hero {
+  position: relative;
+  background: var(--ivory);
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.hero__masthead {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+  padding-top: 28px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.17em;
+  text-transform: uppercase;
+  color: var(--text);
+}
+
+.hero__masthead span:last-child {
+  font-weight: 400;
+  color: var(--text-soft);
+  text-align: right;
+}
+
+.hero__stage {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  padding-top: clamp(22px, 2.8vw, 36px);
+}
+
+/* Grape plates at the edges — they drift up and fade as the reader scrolls away */
+.hero__plate {
+  position: absolute;
+  z-index: 0;
+  width: clamp(120px, 12.2vw, 168px);
+  padding: 8px 8px 8px;
+  background: rgba(250, 247, 240, 0.78);
+  border: 1px solid var(--line);
+  box-shadow: 0 26px 50px -34px rgba(32, 37, 34, 0.45);
+  opacity: var(--fade, 1);
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+.hero__plate img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  filter: saturate(0.94) contrast(0.98);
+}
+
+.hero__plate--left {
+  left: clamp(24px, 9.6vw, 152px);
+  top: clamp(66px, 8vw, 112px);
+  transform: translate3d(0, calc(var(--sy, 0px) * -0.26), 0) rotate(-2.6deg);
+}
+
+.hero__plate--right {
+  right: clamp(24px, 9.6vw, 152px);
+  top: clamp(112px, 11.4vw, 168px);
+  transform: translate3d(0, calc(var(--sy, 0px) * -0.36), 0) rotate(2.2deg);
+}
+
+/* Centre frame + title */
+.hero__frame-wrap {
+  position: relative;
+  z-index: 1;
+  width: clamp(250px, 24.9vw, 340px);
+  container-type: inline-size;
+}
+
+.hero__frame {
+  position: relative;
+  aspect-ratio: 3 / 4;
+  background: var(--beige-2);
+  overflow: hidden;
+  box-shadow: 0 44px 70px -52px rgba(32, 37, 34, 0.55);
+}
+
+.hero__frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 46%;
+}
+
+/* Paper wash top and bottom so the ink title reads over the photograph while
+   the bottle label and glasses stay clear in the middle band. */
+.hero__frame::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    rgba(245, 242, 233, 0.96) 0%,
+    rgba(245, 242, 233, 0.9) 20%,
+    rgba(245, 242, 233, 0.72) 30%,
+    rgba(245, 242, 233, 0.24) 40%,
+    rgba(245, 242, 233, 0) 47%,
+    rgba(245, 242, 233, 0) 65%,
+    rgba(245, 242, 233, 0.42) 75%,
+    rgba(245, 242, 233, 0.88) 87%,
+    rgba(245, 242, 233, 0.97) 100%
+  );
+}
+
+.hero__corner {
+  position: absolute;
+  z-index: 2;
+  width: 15px;
+  height: 15px;
+  border-color: rgba(245, 242, 233, 0.92);
+  border-style: solid;
+  border-width: 0;
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.4));
+}
+
+.hero__corner--tl {
+  top: 10px;
+  left: 10px;
+  border-top-width: 1.5px;
+  border-left-width: 1.5px;
+}
+
+.hero__corner--tr {
+  top: 10px;
+  right: 10px;
+  border-top-width: 1.5px;
+  border-right-width: 1.5px;
+}
+
+.hero__corner--bl {
+  bottom: 10px;
+  left: 10px;
+  border-bottom-width: 1.5px;
+  border-left-width: 1.5px;
+}
+
+.hero__corner--br {
+  bottom: 10px;
+  right: 10px;
+  border-bottom-width: 1.5px;
+  border-right-width: 1.5px;
+}
+
+.hero__title {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  z-index: 2;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: max-content;
+  pointer-events: none;
+  text-align: center;
+}
+
+.hero__line {
+  display: block;
+  white-space: nowrap;
+  font-family: var(--font-display);
+  color: var(--ink);
+}
+
+.hero__line--1 {
+  font-size: 42.5cqw;
+  font-weight: 700;
+  letter-spacing: -0.045em;
+  line-height: 0.86;
+  margin-top: 10.4cqw;
+  filter: drop-shadow(0 0 10px rgba(245, 242, 233, 0.9)) drop-shadow(0 0 22px rgba(245, 242, 233, 0.7));
+}
+
+.hero__line--2 {
+  font-family: var(--font-quote);
+  font-style: italic;
+  font-weight: 600;
+  font-size: 57cqw;
+  letter-spacing: -0.02em;
+  line-height: 0.74;
+  margin-top: 2.4cqw;
+  color: #f3e2d6;
+  z-index: 3;
+  filter: drop-shadow(0 3px 14px rgba(16, 20, 18, 0.62)) drop-shadow(0 0 26px rgba(16, 20, 18, 0.35));
+}
+
+.hero__line--3 {
+  font-size: 28cqw;
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  line-height: 0.9;
+  margin-top: 4.6cqw;
+  filter: drop-shadow(0 0 10px rgba(245, 242, 233, 0.92)) drop-shadow(0 0 22px rgba(245, 242, 233, 0.75));
+}
+
+/* Liquid-fill effect: the type fills from the bottom up, like wine poured into a glass */
+.pour {
+  position: relative;
+  display: inline-block;
+}
+
+.pour__ghost {
+  display: inline-block;
+  color: rgba(32, 37, 34, 0.1);
+  -webkit-text-stroke: 0.6px rgba(32, 37, 34, 0.22);
+}
+
+.hero__line--2 .pour__ghost {
+  color: rgba(245, 242, 233, 0.3);
+  -webkit-text-stroke: 0.8px rgba(245, 242, 233, 0.72);
+}
+
+.pour__liquid {
+  position: absolute;
+  left: -0.08em;
+  top: -0.26em;
+  padding: 0.26em 0.08em;
+  display: inline-block;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  -webkit-background-clip: text;
+  background-clip: text;
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+  background-position: 0 140%;
+  animation: pour-fill var(--pour-dur, 1.5s) cubic-bezier(0.4, 0.04, 0.2, 1) var(--pour-delay, 0.2s) forwards;
+  animation-play-state: paused;
+}
+
+.fonts-ready .pour__liquid {
+  animation-play-state: running;
+}
+
+.pour__liquid--ink {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 200' preserveAspectRatio='none'%3E%3Cpath d='M0,16 C60,-2 120,26 180,14 C240,2 300,26 360,14 C420,2 480,24 540,12 C565,6 585,14 600,10 L600,204 L0,204 Z' fill='%231E2320'/%3E%3C/svg%3E");
+}
+
+/* Rosé gradient: light enough to sit over the dark middle band of the photograph */
+.pour__liquid--wine {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 200' preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23FBEFE4'/%3E%3Cstop offset='.5' stop-color='%23EDC4B8'/%3E%3Cstop offset='1' stop-color='%23CF8C8E'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M0,16 C60,-2 120,26 180,14 C240,2 300,26 360,14 C420,2 480,24 540,12 C565,6 585,14 600,10 L600,204 L0,204 Z' fill='url(%23g)'/%3E%3C/svg%3E");
+}
+
+@keyframes pour-fill {
+  0% {
+    background-position: 0 140%;
+  }
+  100% {
+    background-position: 0 -16%;
+  }
+}
+
+/* Foot */
+.hero__foot {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  padding-top: clamp(64px, 8vw, 104px);
+  padding-bottom: clamp(44px, 5vw, 64px);
+  text-align: center;
+}
+
+.hero__subtitle {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(19px, 1.9vw, 26px);
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+
+.hero__scroll {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--muted);
+  padding: 6px 4px;
+  transition: color 0.25s var(--ease);
+}
+
+.hero__scroll:hover {
+  color: var(--ink);
+}
+
+.hero__scroll-arrow {
+  display: inline-block;
+  font-size: 12px;
+  animation: nudge 2.6s var(--ease) infinite;
+}
+
+@keyframes nudge {
+  0%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.55;
+  }
+  50% {
+    transform: translateY(4px);
+    opacity: 1;
+  }
+}
+
+@media (max-width: 1180px) {
+  .hero__plate {
+    display: none;
+  }
+}
+
+@media (max-width: 720px) {
+  .hero__masthead {
+    padding-top: 18px;
+    font-size: 9.5px;
+    letter-spacing: 0.14em;
+  }
+
+  .hero__stage {
+    padding-top: 22px;
+  }
+
+  .hero__frame-wrap {
+    width: min(64vw, 268px);
+  }
+
+  .hero__line--1 {
+    font-size: clamp(46px, 14vw, 92px);
+    margin-top: 8px;
+    letter-spacing: -0.04em;
+  }
+
+  .hero__line--2 {
+    font-size: clamp(66px, 19.5vw, 126px);
+    margin-top: 10px;
+  }
+
+  .hero__line--3 {
+    font-size: clamp(24px, 7.1vw, 46px);
+    margin-top: 16px;
+  }
+
+  .hero__foot {
+    gap: 20px;
+    padding-top: 56px;
+    padding-bottom: 44px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pour__liquid {
+    animation: none;
+    background-position: 0 -16%;
+  }
+
+  .hero__plate {
+    transform: rotate(-2.4deg);
+    opacity: 1;
+  }
+
+  .hero__plate--right {
+    transform: rotate(2.2deg);
+  }
+
+  .hero__scroll-arrow {
+    animation: none;
+  }
+}

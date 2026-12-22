@@ -1,0 +1,60 @@
+/* ————————————————————————————————————————————————————————————————
+   Design tokens — "More than wine"
+   Palette sampled from Layout mẫu (hero #F3F0E8, story #E9E4D8,
+   quote band #E6DFD1, dark #202322, bars #6F4C55 / #AB9A92) and aligned
+   with the brief: Warm Ivory, Soft Beige, Charcoal, Deep Green,
+   Muted Burgundy, Dark Red.
+   ———————————————————————————————————————————————————————————————— */
+:root {
+  /* Light surfaces */
+  --ivory: #f5f2e9;
+  --ivory-soft: #f3f0e8;
+  --beige: #e9e4d8;
+  --beige-2: #e4dfd2;
+  --beige-3: #e6dfd1;
+  --cream-panel: #ede9df;
+
+  /* Dark surfaces */
+  --charcoal: #202522;
+  --ink: #1e2320;
+  --deep-green: #202923;
+  --dark: #202322;
+  --dark-2: #252a27;
+  --dark-3: #242825;
+
+  /* Accents */
+  --burgundy: #783c48;
+  --burgundy-bright: #a34445;
+  --bar-burgundy: #6f4c55;
+  --taupe: #ab9a92;
+  --amber: #c58a4f;
+  --amber-soft: #e6ac69;
+
+  /* Text on light */
+  --text: #222622;
+  --text-soft: #4c4e48;
+  --muted: #69675e;
+  --line: rgba(32, 37, 34, 0.14);
+  --line-strong: rgba(32, 37, 34, 0.32);
+
+  /* Text on dark */
+  --on-dark: #f1eee5;
+  --on-dark-soft: rgba(241, 238, 229, 0.74);
+  --on-dark-muted: rgba(241, 238, 229, 0.52);
+  --line-dark: rgba(241, 238, 229, 0.16);
+  --line-dark-strong: rgba(241, 238, 229, 0.34);
+
+  /* Type */
+  --font-display: "Playfair Display Variable", "Playfair Display", Georgia, "Times New Roman", serif;
+  --font-quote: "Cormorant Garamond", "Playfair Display Variable", Georgia, serif;
+  --font-body: "Inter Variable", "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+
+  /* Layout */
+  --gutter: clamp(20px, 4.1vw, 56px);
+  --maxw: 1366px;
+  --nav-h: 60px;
+
+  /* Motion */
+  --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+}
