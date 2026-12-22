@@ -7,7 +7,7 @@ import CraftSection from "./components/CraftSection";
 import AfterDarkSection from "./components/AfterDarkSection";
 import AnatomySection from "./components/AnatomySection";
 import RoadSection from "./components/RoadSection";
-import { PlaySection } from "./components/PlaySection";
+import PlaySection from "./components/PlaySection";
 import ClosingSection from "./components/ClosingSection";
 import BackToTop from "./components/BackToTop";
 

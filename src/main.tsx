@@ -23,6 +23,7 @@ import "./styles/afterdark.css";
 import "./styles/anatomy.css";
 import "./styles/road.css";
 import "./styles/play.css";
+import "./styles/game.css";
 import "./styles/closing.css";
 
 import App from "./App";

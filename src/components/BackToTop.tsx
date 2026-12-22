@@ -1,7 +1,11 @@
 import { useEffect, useState } from "react";
 import { scrollToId } from "../lib/scroll";
 
-/** Floating return-to-top control, appears after the reader has gone one screen deep. */
+/**
+ * Floating return-to-top control, appears after the reader has gone one screen
+ * deep. On phones it steps aside while the game chapter fills the screen so it
+ * never covers the play area.
+ */
 export default function BackToTop() {
   const [visible, setVisible] = useState(false);
 
@@ -9,15 +13,27 @@ export default function BackToTop() {
     let raf = 0;
     const update = () => {
       raf = 0;
-      setVisible(window.scrollY > window.innerHeight * 1.4);
+      const y = window.scrollY;
+      const vh = window.innerHeight;
+      let overGame = false;
+      if (window.innerWidth <= 760) {
+        const play = document.getElementById("play");
+        if (play) {
+          const r = play.getBoundingClientRect();
+          overGame = r.top < vh * 0.5 && r.bottom > vh * 0.5;
+        }
+      }
+      setVisible(y > vh * 1.4 && !overGame);
     };
     const onScroll = () => {
       if (!raf) raf = requestAnimationFrame(update);
     };
     update();
     window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
     return () => {
       window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
       if (raf) cancelAnimationFrame(raf);
     };
   }, []);

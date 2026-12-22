@@ -294,21 +294,11 @@ export const ROAD = {
 export const PLAY = {
   kicker: { left: "05 / Explore", right: "An interactive interlude" },
   title: "A moment to play.",
-  lead: "Hold to pour, release at the 25 mark. A small nod to the number on the label — 25% ABV.",
-  stageLabel: "Pour to the 25 mark",
-  stageHint: "Hold to pour · release to stop",
-  buttonIdle: "Hold to pour",
-  buttonPouring: "Pouring…",
-  buttonAgain: "Pour again",
-  messages: {
-    idle: "Press and hold. Let go when the amber line meets 25.",
-    success: "Right on 25.",
-    successSub: "That is the number on the label: 25% ABV.",
-    low: "A little shy.",
-    lowSub: "Hold a moment longer and release at the 25 mark.",
-    high: "Over the mark.",
-    highSub: "Easy does it — release right at 25.",
-  },
+  lead: "Step into a small brewing game in three scenes: harvest Hạ Đen grapes in the vineyard, work through the workshop's boiler, steamer, still and aging drum, then take your place behind the cocktail bar.",
+  stageLabel: "Say Nho Em Winery — brewing & cocktail crafting",
+  stageHint: "Drag an item where it belongs — or tap to select, then tap the target",
+  disclaimer:
+    "A fictional workshop game. The recipes inside are playful inventions, not measured serves from the bar trial.",
 };
 
 export const FINAL = {

@@ -88,49 +88,130 @@ const instantScroll = (page, sel) =>
   const paused2 = await page.evaluate(() => document.querySelector("video").paused);
   ok(paused2 === false, "Bar film play button works");
 
-  // 4. pour game — pointer attempt
-  await instantScroll(page, "#play");
-  await page.waitForTimeout(1000);
-  await page.evaluate(() => document.querySelector(".pour__btn").scrollIntoView({ block: "center" }));
-  await page.waitForTimeout(400);
-  const btn = await page.locator(".pour__btn").boundingBox();
-  const readHud = () => page.evaluate(() => parseFloat(document.querySelector(".pour__hud-num").textContent));
-  const msg = () => page.evaluate(() => document.querySelector(".pour__msg-main").textContent);
+  // 4. brewing game — full three-scene playthrough
+  await page.evaluate(() => {
+    document.documentElement.style.scrollBehavior = "auto";
+    document.querySelector(".hg").scrollIntoView({ block: "center" });
+  });
+  await page.waitForTimeout(900);
+  ok(
+    (await page.locator(".hg").count()) === 1 && (await page.locator(".hg-pill").count()) === 3,
+    "Brewing game renders with 3 scene tabs",
+  );
+  const guide = () => page.evaluate(() => document.querySelector(".hg-guide").textContent.trim());
 
-  await page.mouse.move(btn.x + btn.width / 2, btn.y + btn.height / 2);
+  // real pointer drag: grape cluster → basket
+  const gBox = await page.locator('.hg-item[data-item="grape"]:visible').first().boundingBox();
+  const bBox = await page.locator(".hg-basket-zone").boundingBox();
+  await page.mouse.move(gBox.x + gBox.width / 2, gBox.y + gBox.height / 2);
   await page.mouse.down();
-  let lvl = 0;
-  for (let i = 0; i < 120; i++) {
-    await page.waitForTimeout(25);
-    lvl = await readHud();
-    if (lvl >= 24.6) break;
-  }
+  await page.mouse.move(bBox.x + bBox.width / 2, bBox.y + bBox.height / 2, { steps: 10 });
   await page.mouse.up();
   await page.waitForTimeout(250);
-  let m = await msg();
-  ok(m === "Right on 25.", "Pour game: pointer hold/release lands on 25", `level=${lvl}, msg="${m}"`);
+  ok(
+    (await page.locator(".hg-badge").textContent()).startsWith("1/3"),
+    "Game: pointer drag moves a grape cluster into the basket",
+    await page.locator(".hg-badge").textContent(),
+  );
 
-  // attempt 2 — keyboard, overshoot
-  await page.locator(".pour__btn").focus();
-  await page.keyboard.down("Space");
-  for (let i = 0; i < 160; i++) {
-    await page.waitForTimeout(25);
-    lvl = await readHud();
-    if (lvl >= 27) break;
+  // tap-select fallback for the remaining two clusters
+  for (let i = 0; i < 2; i++) {
+    await page.click('.hg-item[data-item="grape"]:visible');
+    await page.click(".hg-basket-zone");
+    await page.waitForTimeout(150);
   }
-  await page.keyboard.up("Space");
-  await page.waitForTimeout(250);
-  m = await msg();
-  ok(m === "Over the mark.", "Pour game: keyboard reset & overshoot handled", `level=${lvl}, msg="${m}"`);
+  ok(
+    (await page.locator(".hg-badge").textContent()).startsWith("3/3") && (await guide()).includes("basket is full"),
+    "Game: harvest completes and guides to the workshop door",
+  );
 
-  // attempt 3 — too short
-  await page.keyboard.down("Space");
-  await page.waitForTimeout(900);
-  await page.keyboard.up("Space");
-  await page.waitForTimeout(250);
-  lvl = await readHud();
-  m = await msg();
-  ok(m === "A little shy.", "Pour game: short pour handled", `level=${lvl}, msg="${m}"`);
+  await page.click('.hg-item[data-item="basket"]');
+  await page.click(".hg-door");
+  await page.waitForTimeout(400);
+  ok(await page.locator(".hg-card--sort").isVisible(), "Game: basket → door opens the grape-sorting modal");
+  for (let i = 0; i < 5; i++) {
+    await page.locator(".hg-sort-item:not(.is-removed):not(.hg-sort-item--good)").first().click();
+    await page.waitForTimeout(90);
+  }
+  await page.waitForTimeout(1200);
+  ok(
+    (await page.locator(".hg-card--sort").count()) === 0 && (await page.locator('.hg-item[data-item="ws-basket"]').isVisible()),
+    "Game: sorting 5 items releases the sorted basket",
+  );
+
+  await page.click('.hg-item[data-item="ws-basket"]');
+  await page.click('.hg-zone[data-zone="jar-zone"]');
+  await page.click('.hg-item[data-item="wood"]');
+  await page.click('.hg-zone[data-zone="stove-zone"]');
+  ok(!(await page.locator(".hg-mini-btn").isDisabled()), "Game: firewood arms the boiler");
+  await page.click(".hg-mini-btn");
+  await page.waitForTimeout(1900);
+  await page.click('.hg-item[data-item="yeast"]');
+  await page.click('.hg-zone[data-zone="rice-cabinet"]');
+  await page.waitForSelector(".hg-tempbar", { timeout: 2000 });
+  await page.evaluate(
+    () =>
+      new Promise((resolve) => {
+        const tick = () => {
+          const el = document.querySelector(".hg-temp-pointer");
+          const left = el ? parseFloat(el.style.left) : 0;
+          if (left >= 44 && left <= 52) {
+            document.querySelector(".hg-card .hg-btn--solid").click();
+            resolve(true);
+            return;
+          }
+          requestAnimationFrame(tick);
+        };
+        requestAnimationFrame(tick);
+      }),
+  );
+  await page.waitForTimeout(300);
+  ok((await page.locator('.hg-item[data-item="mash"]').count()) === 1, "Game: temperature mini-game unlocks the fermented mash");
+  await page.click('.hg-item[data-item="mash"]');
+  await page.click('.hg-zone[data-zone="still-zone"]');
+  await page.waitForSelector(".hg-card--popup", { timeout: 4000 });
+  await page.click(".hg-card--popup .hg-btn--solid");
+  await page.waitForTimeout(300);
+  await page.click('.hg-item[data-item="spirit"]');
+  await page.click('.hg-zone[data-zone="jar-zone"]');
+  await page.waitForTimeout(3300);
+  ok((await guide()).includes("Tap the Aging Drum"), "Game: aging runs and prompts to open the drum", await guide());
+  await page.click('.hg-zone[data-zone="jar-zone"]');
+  await page.waitForSelector(".hg-card--popup", { timeout: 3000 });
+  await page.click(".hg-card--popup .hg-btn--solid");
+  await page.waitForTimeout(500);
+  ok(
+    await page.evaluate(() => !!document.querySelector(".hg-bar") && document.querySelector(".hg-pill.is-active").textContent.includes("Cocktail")),
+    "Game: opening the drum enters the cocktail bar",
+  );
+
+  // mix a Crimson Sour (liquor + lime + honey + bitters)
+  for (const ing of ["wine", "lime", "honey", "bitters"]) {
+    await page.click(`.hg-item[data-ing="${ing}"]`);
+    await page.click(".hg-glass-zone");
+    await page.waitForTimeout(120);
+  }
+  ok((await page.locator(".hg-chip").count()) === 4, "Game: four ingredients land in the glass");
+  await page.click(".hg-bar__btns .hg-btn--solid");
+  await page.waitForSelector(".hg-card--popup", { timeout: 3000 });
+  ok((await page.locator(".hg-card--popup h3").textContent()).includes("Crimson Sour"), "Game: shake & serve matches the Crimson Sour recipe");
+  await page.click(".hg-card--popup .hg-btn--solid");
+  await page.waitForTimeout(400);
+  ok((await page.locator(".hg-tab.is-unlocked").count()) === 1, "Game: recipe unlocks in the recipe book");
+  await page.locator(".hg-tab").nth(1).click();
+  await page.waitForTimeout(200);
+  ok((await page.locator(".hg-slot").count()) === 4, "Game: locked recipes show ingredient slots");
+  await page.keyboard.press("Escape");
+  await page.waitForTimeout(300);
+  ok((await page.locator(".hg-card--recipe").count()) === 0, "Game: Escape closes the recipe book");
+
+  // pause / resume
+  await page.locator(".hg-ctrl").nth(1).click();
+  await page.waitForTimeout(300);
+  ok((await page.locator(".hg-card--narrow h3").textContent()) === "Game paused", "Game: pause modal opens");
+  await page.locator(".hg-card--narrow .hg-btn--solid").click();
+  await page.waitForTimeout(300);
+  ok((await page.locator(".hg-modal").count()) === 0, "Game: resume closes the pause modal");
 
   // 5. top bar nav + skin switching
   await instantScroll(page, "#place");
@@ -210,21 +291,27 @@ const instantScroll = (page, sel) =>
   });
   ok(baMob.handleDisplay === "none" && baMob.beforeClip === "none" && baMob.beforeH > 150 && baMob.afterH > 150, "Before/After stacks into two readable panels on phones", JSON.stringify(baMob));
 
-  // pour game via touch tap hold
+  // brewing game at phone width
   await instantScroll(page, "#play");
   await page.waitForTimeout(900);
-  const bb = await page.locator(".pour__btn").boundingBox();
-  await page.mouse.move(bb.x + bb.width / 2, bb.y + bb.height / 2);
-  await page.mouse.down();
-  for (let i = 0; i < 120; i++) {
-    await page.waitForTimeout(25);
-    const l = await page.evaluate(() => parseFloat(document.querySelector(".pour__hud-num").textContent));
-    if (l >= 24.4) break;
-  }
-  await page.mouse.up();
-  await page.waitForTimeout(250);
-  const mobMsg = await page.evaluate(() => document.querySelector(".pour__msg-main").textContent);
-  ok(mobMsg === "Right on 25.", "Pour game works at phone width", `msg="${mobMsg}"`);
+  const gameMob = await page.evaluate(() => {
+    const r = document.querySelector(".hg").getBoundingClientRect();
+    return {
+      w: Math.round(r.width),
+      pills: document.querySelectorAll(".hg-pill").length,
+      overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth,
+    };
+  });
+  ok(gameMob.pills === 3 && gameMob.overflow <= 0 && gameMob.w <= 390, "Brewing game fits phone width without overflow", JSON.stringify(gameMob));
+  await page.click(".hg-pill:nth-child(3)");
+  await page.waitForTimeout(300);
+  ok(await page.locator(".hg-bar").isVisible(), "Game: scene tab switches to the cocktail bar on mobile");
+  await page.locator(".hg-ctrl").first().click();
+  await page.waitForTimeout(400);
+  ok(await page.locator(".hg-card--recipe").isVisible(), "Game: recipe book opens at phone width");
+  await page.locator(".hg-close").click();
+  await page.waitForTimeout(300);
+  ok((await page.locator(".hg-card--recipe").count()) === 0, "Game: recipe book closes at phone width");
   ok(errors.length === 0, "No console/page errors (mobile)", errors.join(" | "));
   await ctx.close();
 }

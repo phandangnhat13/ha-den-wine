@@ -2,7 +2,7 @@
 
 Website Editorial Magazine (frontend-only) kể câu chuyện về **Hạ Đen Grape Liquor – Lâm Thao Cooperative, Phú Thọ**, dựng từ `Nội dung báo.pdf`, `Layout mẫu.png`, video và bộ ảnh trong thư mục gốc.
 
-- **Stack:** React 19 + TypeScript + Vite 7, CSS thuần (design tokens + stylesheet theo section). Không backend, không database, không API, không dịch vụ ngoài.
+- **Stack:** React 19 + TypeScript + Vite 7, CSS thuần (design tokens + stylesheet theo section). Không backend, không database, không API, không dịch vụ ngoài. Chapter “A moment to play” là game **Say Nho Em Winery** (3 cảnh: Vineyard → Workshop → Cocktail bar) chạy hoàn toàn phía client.
 - **Font:** tự host qua `@fontsource` (Playfair Display variable, Cormorant Garamond, Inter variable) — không gọi Google Fonts lúc chạy.
 - **Toàn bộ nội dung** nằm trong [src/data/content.ts](src/data/content.ts), lấy từ PDF; không thêm số liệu/sự kiện/phát biểu mới.
 
@@ -41,7 +41,8 @@ npm run assets
 
 ```bash
 npm run dev          # hoặc npm run preview (đặt URL=http://localhost:4173/)
-npm run qa:test      # 34 kiểm tra tương tác / responsive / reduced-motion (Playwright + Microsoft Edge)
+npm run qa:test      # 50 kiểm tra tương tác / responsive / reduced-motion, gồm 1 lượt chơi game đầy đủ (Playwright + Microsoft Edge)
+npm run qa:game      # chơi hết game 3 cảnh và chụp ảnh từng màn (garden, sort, workshop, bar, recipe, pause…)
 npm run qa:shots     # chụp ảnh desktop; đổi W/H/TAG: W=390 H=844 TAG=mob npm run qa:shots
 ```
 
@@ -61,11 +62,15 @@ web1/
 │     └─ video/ha-den-bar-loop.mp4
 ├─ scripts/
 │  ├─ build-assets.py          (pipeline ảnh + video)
-│  ├─ qa-test.mjs              (kiểm thử tương tác/responsive)
+│  ├─ qa-test.mjs              (kiểm thử tương tác/responsive + lượt chơi game)
+│  ├─ qa-game.mjs              (chơi hết game và chụp ảnh từng màn)
 │  └─ qa-shot.mjs              (chụp ảnh kiểm tra giao diện)
 └─ src/
    ├─ main.tsx · App.tsx · vite-env.d.ts
    ├─ data/content.ts          (toàn bộ nội dung biên tập)
+   ├─ game/
+   │  ├─ data.ts               (dữ liệu game: 12 nguyên liệu, 5 công thức, gợi ý bước chơi)
+   │  └─ art.tsx               (toàn bộ hình vẽ SVG của game — không dùng emoji)
    ├─ lib/ (assets.ts, css.ts, scroll.ts)
    ├─ hooks/ (useReveal.ts, useReducedMotion.ts)
    ├─ components/
@@ -78,10 +83,11 @@ web1/
    │  ├─ AfterDarkSection.tsx  (04 After dark, dải cinematic, Behind the bar + video)
    │  ├─ AnatomySection.tsx    (The serve: ly vẽ nét + 5 thành phần)
    │  ├─ RoadSection.tsx       (3 thách thức B2B)
-   │  ├─ PlaySection.tsx       (05 mini-game "Pour to the 25 mark")
+   │  ├─ PlaySection.tsx       (05 khung section + ghi chú disclaimer)
+   │  ├─ BrewingGame.tsx       (game Say Nho Em Winery: 3 cảnh, kéo-thả, modal, công thức)
    │  ├─ ClosingSection.tsx    (banner chốt, The final note, footer)
    │  └─ BackToTop.tsx
-   └─ styles/ (tokens, base, topbar, hero, story, perspective, craft, afterdark, anatomy, road, play, closing)
+   └─ styles/ (tokens, base, topbar, hero, story, perspective, craft, afterdark, anatomy, road, play, game, closing)
 ```
 
 ---
@@ -104,7 +110,7 @@ web1/
 | 04 | Behind the bar — media dọc | Ảnh/video chai rượu tại quán bar | `Video/20261216_201353.mp4` (HEVC 1080×1920 ×oay, 4.4s, có tiếng) | `video/ha-den-bar-loop.mp4` (H.264, 1080×1920, **bỏ audio**), poster `bar-video-poster-540/1080.webp` | Video dọc khung 9:13, poster sẵn, tự phát **muted + loop** khi vào khung nhìn (IntersectionObserver), nút Play/Pause, sticky ở desktop; không autoplay khi `prefers-reduced-motion` |
 | The serve | Anatomy of a cocktail | Ảnh cocktail + sơ đồ ly với 5 callout thành phần | `Ảnh/20261216_201854.jpg`; ly vẽ SVG | `anatomy-cocktail-700/1200.webp` | Ảnh 4:3 bên trái; bên phải là ly highball vẽ nét + 5 dòng gọi tên thành phần (không tỷ lệ pha chế) |
 | The road to B2B | 3 cột thách thức B2B *(ghi chú đỏ)* | Nội dung PDF "Promise, caveats, and the road to B2B" | — | — | 3 cột với đường kẻ trên, icon nét mảnh (tròn / thoi / hoa thị) |
-| 05 | Explore — A moment to play | Game tương tác *(ghi chú đỏ)* | Tự dựng phía client | — | Mini-game "Pour to the 25 mark": giữ chuột/cảm ứng/phím Space để rót, thả tại vạch 25 ± 1.5; có kết quả Thành công / thiếu / vượt, đếm lần thử, "Pour again" |
+| 05 | Explore — A moment to play | Game tương tác *(ghi chú đỏ)* | Script HTML game “Say Nho Em Winery” do nhóm biên tập cung cấp → viết lại thành React + TS, thay emoji bằng SVG, khoác lại giao diện theo palette của site | `src/game/data.ts`, `src/game/art.tsx`, `src/components/BrewingGame.tsx`, `src/styles/game.css` | Game 3 cảnh: **1 · Vineyard** (kéo 3 chùm nho vào giỏ → cửa xưởng), **2 · Workshop** (phân loại nho, củi → lò hơi, thổi lửa, men → nồi hấp, mini-game nhiệt độ 30–35°C, bã → nồi chưng cất, tinh chất → thùng ủ, tua 6 tháng), **3 · Cocktail bar** (12 nguyên liệu, pha ly, 5 công thức mở khóa dần, sổ công thức có gợi ý hương vị). Kéo-thả bằng chuột/cảm ứng **hoặc** chạm chọn rồi chạm đích; hỗ trợ bàn phím Enter/Space; có Pause / Play again |
 | — | Closing banner | 1 ảnh chốt | `Ảnh/20231021_162050.jpg` | `closing-banner-1400/2400.webp` | Banner ngang 2.87:1, caption |
 | — | Footer | Footer tối giản | — | — | Wordmark + 3 cột Story / Visuals / Publication + Back to top |
 
@@ -132,13 +138,14 @@ web1/
 - **Vòng mùa vụ 2026**: tháng cụ thể của vụ hè / vụ đông trên biểu đồ là **minh họa** (PDF chỉ nêu: thường 2 vụ/năm; 2026 chỉ 1 vụ kết thúc giữa cuối 6 – đầu 7; ghi chú đỏ nói vụ hè nhiều hơn vụ đông). Biểu đồ có ghi chú rõ điều này qua legend "Typical year / 2026".
 - **Tỷ lệ cocktail:** không đưa ra tỷ lệ nào; ghi rõ "Improvised on the spot; no fixed ratio is given."
 - **Video gốc** là HEVC (Main), có rotation −90° và audio AAC. Đã transcode sang H.264 yuv420p + faststart và **bỏ audio** để đảm bảo phát trên mọi trình duyệt và không bao giờ tự phát âm thanh.
+- **Game “A moment to play”:** giữ nguyên cơ chế, trình tự và nội dung 5 công thức của script gốc, nhưng (a) viết lại thành component React + TypeScript có state machine, timer được dọn đúng khi pause/reset/unmount, modal portal ra `<body>` để không bị thanh đọc che; (b) thay toàn bộ emoji bằng SVG vẽ nét cùng palette site (kem – hổ phách – mận – burgundy – xanh két), nền 3 cảnh vẽ SVG theo tinh thần “vườn lúc chạng vạng – xưởng đèn vàng – quầy bar tối”; (c) đổi cách gọi “grape wine” → “Hạ Đen grape liquor” cho khớp luận điểm của bài (“It looks like wine, but it isn’t”); (d) tốc độ kim nhiệt giảm từ 2.8%/20 ms xuống 1.35%/20 ms để vùng xanh 30–35°C thao tác được thoải mái; (e) thêm đường thao tác bằng **chạm chọn + chạm đích** và bàn phím (Enter/Space) song song với kéo-thả; (f) công thức trong game ghi rõ là hư cấu của game, không phải tỷ lệ đo được từ buổi thử bar. Ngoài layout gốc, game được bọc trong khung tối cùng tiêu đề section “A moment to play.”
 - **Lợi ích UX ngoài layout:** thanh đọc cố định (progress + điều hướng chương + tự đổi skin sáng/tối), overlay Index cho mobile (Esc để đóng, khoá scroll, trả focus), nút Back to top nổi, lightbox không dùng vì ảnh đã đủ lớn trong bố cục.
 
 ---
 
 ## 5. Báo cáo kiểm tra (Phase 4)
 
-Chạy `npm run qa:test` trên **bản build production** (`http://localhost:4173`) và bản dev:
+Chạy `npm run qa:test` trên **bản build production** (`http://localhost:4173`): **50/50 kiểm tra đạt** (bản cập nhật có game). Ngoài ra `npm run qa:game` chơi hết 3 cảnh và chụp ảnh từng màn ở desktop 1366×900 và mobile 390×844, không có console error.
 
 | Hạng mục | Kết quả |
 |---|---|
@@ -150,7 +157,7 @@ Chạy `npm run qa:test` trên **bản build production** (`http://localhost:417
 | Hero liquid-fill | ✅ animation chạy xong về trạng thái đổ đầy; có fallback khi font chưa sẵn sàng; reduced-motion hiển thị đầy ngay |
 | Before/After | ✅ kéo chuột đổi clip-path + aria-valuenow; bàn phím ←/→ ±4; mobile/tablet (≤900px) xếp 2 khối đọc được |
 | Video bar film | ✅ autoplay muted + loop khi vào khung nhìn; Pause/Play hoạt động; reduced-motion không autoplay; có poster |
-| Mini-game pour | ✅ chuột/cảm ứng/bàn phím; thắng trong 25 ± 1.5 ("Right on 25."); thiếu ("A little shy."); vượt ("Over the mark."); "Pour again" reset đúng; thao tác nhầm < 0.6 không tính lượt |
+| Game Say Nho Em Winery | ✅ kéo-thả chuột đưa 1 chùm nho vào giỏ; chạm chọn cho 2 chùm còn lại; modal phân loại nho mở/đóng đúng; củi → lò hơi → thổi lửa → men → mini-game nhiệt độ (chốt trong vùng xanh) → bã → nồi chưng cất → popup → tinh chất → thùng ủ → tua 6 tháng → mở thùng → vào cocktail bar; pha 4 nguyên liệu → "Shake & serve" khớp Crimson Sour → mở khóa công thức (1/5) → tab công thức khóa hiện slot; Esc đóng sổ; Pause/Resume; mobile 390px: chuyển cảnh, mở/đóng sổ công thức, không tràn ngang |
 | Top bar | ✅ xuất hiện sau hero; click link cuộn tới đúng section (cách đỉnh 64px); đổi skin tối/sáng theo chương; trạng thái active |
 | Index overlay (mobile) | ✅ mở 8 mục, khoá scroll, Esc đóng, click mục cuộn đúng chương + trả scroll/focus |
 | Back to top | ✅ nút nổi + nút trong footer |
