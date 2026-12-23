@@ -8,6 +8,7 @@
 - **Identity:** warm paper (ivory/beige), ink, restrained burgundy/plum accents, muted olive; Playfair Display for headlines, Cormorant Garamond italic for standfirsts/pull quotes, Inter for body/navigation.
 - **Honesty labels:** the Ha Den feature is reporting-based content from the supplied PDF. Every other story is **sample editorial writing created for this demonstration** (`sample: true`, “Editorial sample” pill on the article page and a closing note) — general editorial discussion, no invented interviews, quotes, statistics or sources. Team names are fictional sample staff; contact details and social links are marked as placeholders.
 - **Photography:** every secondary article uses **real photographs** (not AI-generated, no AI illustrations), stored locally in `public/images/articles/`, credited under each image. Sources, creators, licences and required attribution are recorded in [`docs/image-sources.md`](docs/image-sources.md); editorial notes and references are in [`docs/editorial-references.md`](docs/editorial-references.md).
+- **Contact (as supplied):** `class6group8term127@gmail.com` · 144 Đ. Xuân Thủy, Cầu Giấy, Hà Nội (shown in footer and About Us; social links remain placeholders).
 
 ---
 
@@ -29,7 +30,7 @@ npm run preview    # → http://localhost:4173
 **QA scripts** (Playwright driving installed Microsoft Edge)
 
 ```bash
-npm run qa:test    # 116 checks: feature page, game playthrough, magazine pages, photos/credits, mobile, overflow sweep, reduced motion
+npm run qa:test    # 119 checks: feature page, game playthrough, magazine pages, photos/credits, mobile, overflow sweep, reduced motion
 npm run qa:game    # plays the whole game and screenshots each scene (feature route)
 npm run qa:mag     # screenshots every magazine route (W/H/TAG/ONLY env vars supported)
 npm run qa:shots   # screenshots the feature page
@@ -123,8 +124,8 @@ Rendered at `/#/articles/more-than-wine` through `FeaturePage` inside the public
 Asset mapping and content-fidelity notes from the original README remain valid (summary):
 - Hero: `Ảnh/20231021_162046.jpg` → `hero-vine-*.webp` (photo below the title, no overlap); side plates `20231021_165121/165138.jpg`.
 - Place: map drawn from Natural Earth boundary data (simplified, Phu Quoc + Con Dao), markers at real coordinates; photos `20231021_162718.jpg` (canopy, beside “04 ha”) and `20231021_164122.jpg` (basket, under map).
-- Perspective: packaging `486792147_…jpg` → `packaging-590.webp`; Craft: `IMG_20261223_175800.jpg` (steaming rice), `IMG_4712/4718/4719.HEIC` + workshop still `IMG_4725 (1).JPG` (workshop video was not supplied); After dark: `20261216_201347.jpg` band; Behind the bar: `Video/20261216_201353.mp4` transcoded to H.264, audio removed, autoplay muted in view, poster.
-- Body copy is taken from the report PDF verbatim wherever possible (US spelling; proper names without diacritics as in the PDF/layout: Ha Den, Lam Thao, Phu Tho, Da Lat, Ninh Thuan, Viet Nam, ru ngam); headings/labels/captions follow the layout; extra editorial sentences were removed. Known missing assets: workshop video, bartending video, individual cocktail-ingredient photos, map/illustration originals.
+- Perspective: packaging `486792147_…jpg` → `packaging-590.webp`; Craft: `IMG_20261223_175800.jpg` (steaming rice), `IMG_4712/4718/4719.HEIC`; **In the making**: `Video/[BCTT] công đoạn.mov` (1:24, HEVC 10-bit + AAC) transcoded to `public/assets/video/workshop-process.mp4` (H.264 1280×720, CRF 24, AAC 128 kb/s, faststart) with poster `workshop-video-poster-640/1280.webp`; starts paused (no autoplay sound), custom Play/Pause button + click-on-video, playsInline. After dark: `20261216_201347.jpg` band; Behind the bar: `Video/20261216_201353.mp4` transcoded to H.264, audio removed, autoplay muted in view, poster.
+- Body copy is taken from the report PDF verbatim wherever possible (US spelling; proper names without diacritics as in the PDF/layout: Ha Den, Lam Thao, Phu Tho, Da Lat, Ninh Thuan, Viet Nam, ru ngam); headings/labels/captions follow the layout; extra editorial sentences were removed. Known missing assets: bartending video (the bar trial clip is a still-life film, not mixing footage), individual cocktail-ingredient photos, map/illustration originals.
 
 ---
 
@@ -132,7 +133,7 @@ Asset mapping and content-fidelity notes from the original README remain valid (
 
 Run on dev (`:5173`) and on the production build (`:4173`): **`RESULT: 115 passed, 0 failed`**, no console errors.
 
-- **Feature page:** hero fill animation, fonts, Before/After drag + keyboard, video autoplay/pause/play, **complete game playthrough**, reading-bar nav below the header, light/dark skin, back-to-top.
+- **Feature page:** hero fill animation, fonts, Before/After drag + keyboard, bar-film autoplay/pause/play, **workshop film** (paused by default with poster, plays on click, 1:24 runtime, pause works), **complete game playthrough**, reading-bar nav below the header, light/dark skin, back-to-top.
 - **Magazine:** homepage hero + latest grid (5) + picks + 7 wine category tabs (tab really swaps cards) + "View all" deep link; Categories page 9 stories, 8 chips, filters (Winemaking 2, Travel & Regions 1), empty state, clear filters, search "cellar", URL sync + refresh persistence; article template (headline, sample label, body, headings, pull quote, figure + captions, **photo credits**, **sources list**, hero photo loads, tags, 3 related, prev/next + scroll reset, back link); **all 8 wine articles opened and validated** (headings, paragraphs, quotes, figures, credits, sources, loaded hero photo); header search (open, live results "harvest", Esc, suggestion chip "Cellar", Enter → `/categories?q=…`, empty message); newsletter (error empty, error malformed, success + input cleared); About page (7 sections listed, fictional team note, placeholders); 404; direct load + refresh of an article URL.
 - **Mobile 390×844:** feature overflow, reading-bar index overlay, stacked comparator, game at phone width, homepage overflow, mobile menu, search from menu, category chip filter, article & about overflow.
 - **Overflow sweep:** 5 routes × 7 widths (360, 390, 768, 1024, 1280, 1440, 1920) → 0 px.
@@ -141,8 +142,8 @@ Run on dev (`:5173`) and on the production build (`:4173`): **`RESULT: 115 passe
 
 ## 8. Limitations
 
-- Sample wine articles are demonstration content; staff names are fictional; newsletter/contact/social details are placeholders (no backend, nothing is sent or stored).
+- Sample wine articles are demonstration content; staff names are fictional; newsletter form and social links are placeholders (no backend, nothing is sent or stored). Contact email and desk address are the details supplied for this project.
 - Photographs are licensed from Wikimedia Commons (CC0 / Public Domain / CC BY); see `docs/image-sources.md` for per-file attribution. Some show identifiable winery names as neutral editorial illustration (no endorsement implied).
-- The Ha Den feature still lacks the workshop video and bartending video originally noted in the layout annotations (substitutes as described above).
+- The Ha Den feature now includes the supplied workshop film in “In the making”; a dedicated bartending/mixing video was not supplied (the bar clip is a looping still-life film used in “Behind the bar”).
 - Hash-based routing was chosen so every route opens and refreshes on any static host without rewrite rules; if clean paths are preferred later, switch `HashRouter` → `BrowserRouter` and add SPA fallback rewrites for the chosen host.
 - `react-router-dom` adds about 43 kB gzipped to the bundle (total JS 146 kB gzipped).

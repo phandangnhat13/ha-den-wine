@@ -1,4 +1,6 @@
+import { useRef, useState } from "react";
 import { CRAFT } from "../data/content";
+import { asset, imgSrc } from "../lib/assets";
 import type { CSSVars } from "../lib/css";
 import KickerRow from "./KickerRow";
 import Picture from "./Picture";
@@ -121,6 +123,73 @@ function HarvestDial() {
   );
 }
 
+/* ———————————————————————— In the making · workshop film ———————————————————————— */
+
+function WorkshopFilm() {
+  const { making } = CRAFT;
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const [playing, setPlaying] = useState(false);
+
+  const toggle = () => {
+    const v = videoRef.current;
+    if (!v) return;
+    if (v.paused) {
+      const p = v.play();
+      if (p) p.catch(() => undefined);
+    } else {
+      v.pause();
+    }
+  };
+
+  return (
+    <figure className="making__media" data-reveal="clip">
+      <div className="making__frame">
+        <video
+          ref={videoRef}
+          className="making__video"
+          playsInline
+          preload="metadata"
+          poster={imgSrc(making.poster, [640, 1280])}
+          width={1280}
+          height={720}
+          aria-label="Film inside the Lam Thao Cooperative workshop: workers steam glutinous rice, tend the still, stir steeping grapes and test the spirit, with narration."
+          onClick={toggle}
+          onPlay={() => setPlaying(true)}
+          onPause={() => setPlaying(false)}
+          onEnded={() => setPlaying(false)}
+        >
+          <source src={asset(making.videoSrc)} type="video/mp4" />
+        </video>
+        <span className="making__tag">{making.tag}</span>
+        <span className="making__time" aria-hidden="true">
+          {making.videoRuntime}
+        </span>
+        <button
+          type="button"
+          className="making__play"
+          onClick={toggle}
+          aria-label={playing ? "Pause the workshop film" : "Play the workshop film"}
+        >
+          <span className="making__play-icon" aria-hidden="true">
+            {playing ? (
+              <svg viewBox="0 0 16 16" width="12" height="12">
+                <rect x="3" y="2" width="3.4" height="12" rx="0.8" fill="currentColor" />
+                <rect x="9.6" y="2" width="3.4" height="12" rx="0.8" fill="currentColor" />
+              </svg>
+            ) : (
+              <svg viewBox="0 0 16 16" width="12" height="12">
+                <path d="M4 2.2v11.6L13.4 8 4 2.2z" fill="currentColor" />
+              </svg>
+            )}
+          </span>
+          {playing ? "Pause" : "Play film"}
+        </button>
+      </div>
+      <figcaption>{making.videoCaption}</figcaption>
+    </figure>
+  );
+}
+
 /* ———————————————————————— Section ———————————————————————— */
 
 export default function CraftSection() {
@@ -223,20 +292,7 @@ export default function CraftSection() {
 
         {/* ——— In the making ——— */}
         <div className="making">
-          <figure className="making__media" data-reveal="clip">
-            <div className="making__frame">
-              <Picture
-                name={making.imageSrc}
-                widths={making.imageWidths}
-                sizes="(max-width: 960px) 94vw, 780px"
-                alt={making.imageAlt}
-                width={1178}
-                height={735}
-              />
-              <span className="making__tag">{making.tag}</span>
-            </div>
-            <figcaption>{making.imageCaption}</figcaption>
-          </figure>
+          <WorkshopFilm />
 
           <div className="making__copy" data-reveal style={{ "--d": "0.1s" } as CSSVars}>
             <span className="tag">{making.label}</span>

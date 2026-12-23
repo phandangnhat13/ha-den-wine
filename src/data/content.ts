@@ -191,12 +191,11 @@ export const CRAFT = {
   ],
   making: {
     label: "In the making",
-    imageSrc: "making-workshop",
-    imageWidths: [900, 1178],
-    imageAlt:
-      "Inside the Lam Thao Cooperative workshop: rows of blue drums, a worker and steam rising from the distillation equipment.",
-    imageCaption: "Inside the workshop.",
-    tag: "Workshop still",
+    tag: "Workshop film",
+    videoSrc: "video/workshop-process.mp4",
+    poster: "workshop-video-poster",
+    videoRuntime: "1:24",
+    videoCaption: "Inside the workshop — the process on film, with the people who make it.",
     quote: "This is craft production, not industrial manufacturing.",
     attribution: "Owner, Lam Thao Cooperative",
     support:

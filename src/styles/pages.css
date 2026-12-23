@@ -436,6 +436,16 @@
   color: var(--ink);
 }
 
+.about-contact__link {
+  color: var(--burgundy);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.about-contact__link:hover {
+  color: var(--ink);
+}
+
 .about-contact__cta {
   grid-column: 1 / -1;
   display: flex;

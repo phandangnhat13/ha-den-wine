@@ -26,9 +26,9 @@ export const SITE = {
   ] as NavLinkDef[],
   demoNote: "Vine & Paper is a sample publication built as a frontend demonstration.",
   contact: {
-    email: "editorial@vineandpaper.example",
-    address: "Editorial desk — 00 Sample Street, Hanoi, Vietnam",
-    note: "All contact details are placeholders for this demonstration.",
+    email: "class6group8term127@gmail.com",
+    address: "144 Đ. Xuân Thủy, Cầu Giấy, Hà Nội",
+    note: "For story tips, corrections and letters to the editorial desk.",
   },
   social: ["Instagram", "Facebook", "X"],
   team: [

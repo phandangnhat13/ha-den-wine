@@ -83,19 +83,42 @@ const hashOf = (page) => page.evaluate(() => decodeURIComponent(location.hash));
   // video plays in view, pauses on toggle
   await instantScroll(page, ".barfilm");
   await page.waitForTimeout(2200);
-  const t1 = await page.evaluate(() => document.querySelector("video").currentTime);
+  const t1 = await page.evaluate(() => document.querySelector(".barfilm__video").currentTime);
   await page.waitForTimeout(700);
   const v = await page.evaluate(() => {
-    const el = document.querySelector("video");
+    const el = document.querySelector(".barfilm__video");
     return { paused: el.paused, t: +el.currentTime.toFixed(2), ready: el.readyState, muted: el.muted, loop: el.loop };
   });
   ok(!v.paused && v.t !== +t1.toFixed(2) && v.muted && v.loop, "Feature: bar film autoplays muted in view", JSON.stringify(v));
   await page.click(".barfilm__btn");
   await page.waitForTimeout(300);
-  ok(await page.evaluate(() => document.querySelector("video").paused), "Feature: bar film pause button works");
+  ok(await page.evaluate(() => document.querySelector(".barfilm__video").paused), "Feature: bar film pause button works");
   await page.click(".barfilm__btn");
   await page.waitForTimeout(500);
-  ok(!(await page.evaluate(() => document.querySelector("video").paused)), "Feature: bar film play button works");
+  ok(!(await page.evaluate(() => document.querySelector(".barfilm__video").paused)), "Feature: bar film play button works");
+
+  // workshop film in "In the making"
+  await instantScroll(page, ".making");
+  await page.waitForTimeout(1000);
+  const wf0 = await page.evaluate(() => {
+    const v = document.querySelector(".making__video");
+    return v ? { paused: v.paused, src: v.currentSrc, poster: v.poster } : null;
+  });
+  ok(
+    !!wf0 && wf0.paused === true && wf0.src.includes("workshop-process.mp4") && wf0.poster.includes("workshop-video-poster"),
+    "Feature: workshop film present in “In the making”, paused by default with poster",
+    JSON.stringify(wf0),
+  );
+  await page.click(".making__play");
+  await page.waitForTimeout(2000);
+  const wf1 = await page.evaluate(() => {
+    const v = document.querySelector(".making__video");
+    return { paused: v.paused, t: +v.currentTime.toFixed(2), dur: Math.round(v.duration || 0) };
+  });
+  ok(wf1.paused === false && wf1.t > 0.5 && wf1.dur >= 80, "Feature: workshop film plays on click (1:24 runtime)", JSON.stringify(wf1));
+  await page.click(".making__play");
+  await page.waitForTimeout(400);
+  ok(await page.evaluate(() => document.querySelector(".making__video").paused === true), "Feature: workshop film pause button works");
 
   // brewing game — full three-scene playthrough
   await page.evaluate(() => {
@@ -431,7 +454,11 @@ const hashOf = (page) => page.evaluate(() => decodeURIComponent(location.hash));
   ok((await page.locator(".about-cats li").count()) === 7, "About: seven wine sections listed");
   ok((await page.locator(".value-card").count()) === 4, "About: four editorial values");
   ok((await page.locator(".team-card").count()) === 4 && /fictional/i.test((await page.locator(".about-note").textContent()) ?? ""), "About: sample team labelled as fictional");
-  ok((await page.locator(".about-contact__list").textContent())?.includes("placeholder"), "About: contact details marked as placeholder");
+  const contactText = (await page.locator(".about-contact__list").textContent()) ?? "";
+  ok(
+    contactText.includes("class6group8term127@gmail.com") && contactText.includes("144 Đ. Xuân Thủy, Cầu Giấy, Hà Nội"),
+    "About: supplied contact email and Hà Nội address shown",
+  );
 
   // —— Not found + direct load/refresh ——
   await page.goto(`${URL}#/articles/not-a-real-story`, { waitUntil: "networkidle" });
@@ -597,7 +624,7 @@ const hashOf = (page) => page.evaluate(() => decodeURIComponent(location.hash));
   });
   ok(rm.anim === "none" && rm.hiddenReveal === 0 && rm.clipInset === "none", "Reduced motion: feature fills shown instantly, no hidden reveals", JSON.stringify(rm));
   await page.waitForTimeout(600);
-  ok(await page.evaluate(() => document.querySelector("video").paused === true), "Reduced motion: bar film does not autoplay");
+  ok(await page.evaluate(() => document.querySelector(".barfilm__video").paused === true), "Reduced motion: bar film does not autoplay");
   await page.goto(URL, { waitUntil: "networkidle" });
   await page.waitForTimeout(500);
   const homeHidden = await page.evaluate(

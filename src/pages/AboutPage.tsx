@@ -169,22 +169,22 @@ export default function AboutPage() {
               Say hello
             </h2>
             <p className="about-prose about-prose--tight">
-              Story tips, corrections and letters to the desk are welcome. The details below are
-              placeholders for this demonstration.
+              Story tips, corrections and letters to the desk are welcome. Reach us by email, or write
+              to us in Hà Nội.
             </p>
           </div>
           <dl className="about-contact__list">
             <div>
               <dt>Email</dt>
               <dd>
-                {SITE.contact.email} <span className="site-ft__ph">placeholder</span>
+                <a className="about-contact__link" href={`mailto:${SITE.contact.email}`}>
+                  {SITE.contact.email}
+                </a>
               </dd>
             </div>
             <div>
               <dt>Desk</dt>
-              <dd>
-                {SITE.contact.address} <span className="site-ft__ph">placeholder</span>
-              </dd>
+              <dd>{SITE.contact.address}</dd>
             </div>
             <div>
               <dt>Social</dt>

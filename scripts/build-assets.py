@@ -53,7 +53,6 @@ SPECS = {
     "stage-fermentation": ("IMG_4712.HEIC", (0.0, 0.0, 1.0, 1.0), [640, 1100], 82),
     "stage-steeping": ("IMG_4718.HEIC", (0.0, 0.3571, 1.0, 0.9193), [640, 1100], 82),
     "stage-blending": ("IMG_4719.HEIC", (0.0, 0.2571, 1.0, 0.8193), [640, 1100], 82),
-    "making-workshop": ("IMG_4725 (1).JPG", (0.0, 0.2429, 1.0, 0.53), [900, 1600], 82),
     # --- 04 After dark ---
     "afterdark-band": ("20261216_201347.jpg", (0.0, 0.0761, 1.0, 0.9137), [1200, 2000], 82),
     "anatomy-cocktail": ("20261216_201854.jpg", (0.0, 0.3129, 1.0, 0.735), [700, 1200], 82),
@@ -140,9 +139,53 @@ def build_video() -> None:
             print(f"  {dest.relative_to(ROOT)}  {out.size}  {dest.stat().st_size / 1024:.0f} KB")
 
 
+def build_workshop_video() -> None:
+    """Workshop film for the "In the making" block (supplied .mov, 1080p HEVC + AAC)."""
+    sources = sorted((ROOT / "Video").glob("*.mov"))
+    if not sources:
+        print("  !! no workshop .mov found in Video/")
+        return
+    src = sources[0]
+    ff = ffmpeg_exe()
+    out_mp4 = OUT_VIDEO / "workshop-process.mp4"
+    subprocess.run(
+        [
+            ff, "-y", "-hide_banner", "-loglevel", "error",
+            "-i", str(src),
+            "-vf", "scale=1280:720:flags=lanczos,format=yuv420p",
+            "-c:v", "libx264", "-preset", "medium", "-crf", "24",
+            "-profile:v", "high", "-level", "4.0",
+            "-c:a", "aac", "-b:a", "128k", "-ac", "2",
+            "-movflags", "+faststart", "-r", "30",
+            str(out_mp4),
+        ],
+        check=True,
+    )
+    print(f"  {out_mp4.relative_to(ROOT)}  {out_mp4.stat().st_size / 1024 / 1024:.1f} MB")
+
+    # Poster frame at 10 s -> WebP at two widths.
+    with tempfile.TemporaryDirectory() as td:
+        poster_jpg = Path(td) / "wposter.jpg"
+        subprocess.run(
+            [ff, "-y", "-hide_banner", "-loglevel", "error", "-ss", "10",
+             "-i", str(src), "-frames:v", "1", "-q:v", "2", str(poster_jpg)],
+            check=True,
+        )
+        poster = Image.open(poster_jpg).convert("RGB")
+        for target_w, q in ((640, 80), (1280, 82)):
+            out = poster.resize(
+                (target_w, round(poster.height * target_w / poster.width)),
+                Image.Resampling.LANCZOS,
+            )
+            dest = OUT_IMG / f"workshop-video-poster-{target_w}.webp"
+            out.save(dest, "WEBP", quality=q, method=6)
+            print(f"  {dest.relative_to(ROOT)}  {out.size}  {dest.stat().st_size / 1024:.0f} KB")
+
+
 if __name__ == "__main__":
     print("Building images…")
     build_images()
     print("Building video…")
     build_video()
+    build_workshop_video()
     print("Done.")

@@ -44,8 +44,8 @@ export default function SiteFooter() {
         <div className="site-ft__col">
           <h3>Contact</h3>
           <ul className="site-ft__contact">
-            <li>{SITE.contact.email} <span className="site-ft__ph">placeholder</span></li>
-            <li>{SITE.contact.address} <span className="site-ft__ph">placeholder</span></li>
+            <li>{SITE.contact.email}</li>
+            <li>{SITE.contact.address}</li>
           </ul>
           <p className="site-ft__tiny">{SITE.contact.note}</p>
           <p className="site-ft__social">
