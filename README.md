@@ -1,171 +1,146 @@
-# More than wine — Ha Den Grape Liquor
+# Vine & Paper — a digital editorial magazine
 
-Website Editorial Magazine (frontend-only) kể câu chuyện về **Hạ Đen Grape Liquor – Lâm Thao Cooperative, Phú Thọ**, dựng từ `Nội dung báo.pdf`, `Layout mẫu.png`, video và bộ ảnh trong thư mục gốc.
+**Vine & Paper** is an independent, **wine-focused** digital editorial journal (frontend demonstration) built around one reporting-based cover feature — **“More than wine — Ha Den Grape Liquor”** (Lam Thao Cooperative, Phu Tho) — and a full magazine around it: homepage, 7 wine sections, 8 additional complete sample articles with **real licensed photographs**, article detail pages, a Categories page with working filters and search, an About Us page, a mock newsletter form and the preserved interactive game **“Say Nho Em Winery”**.
 
-- **Stack:** React 19 + TypeScript + Vite 7, CSS thuần (design tokens + stylesheet theo section). Không backend, không database, không API, không dịch vụ ngoài. Chapter “A moment to play” là game **Say Nho Em Winery** (3 cảnh: Vineyard → Workshop → Cocktail bar) chạy hoàn toàn phía client.
-- **Font:** tự host qua `@fontsource` (Playfair Display variable, Cormorant Garamond, Inter variable) — không gọi Google Fonts lúc chạy.
-- **Nội dung biên tập** nằm trong [src/data/content.ts](src/data/content.ts): thân bài lấy sát nguyên văn từ PDF (chỉ rút gọn/nối câu, chính tả US theo PDF); tên riêng viết không dấu đúng như PDF/layout (Ha Den, Lam Thao, Phu Tho, Da Lat, Ninh Thuan, Viet Nam, ru ngam); tiêu đề – nhãn – caption theo Layout mẫu; không thêm số liệu/sự kiện/phát biểu mới.
+- **Stack:** React 19 + TypeScript + Vite 7, pure CSS (design tokens + stylesheets per area), `react-router-dom` (HashRouter). No backend, no database, no API, no CMS, no auth, no external services.
+- **Fonts:** self-hosted via `@fontsource` (Playfair Display variable, Cormorant Garamond, Inter variable).
+- **Routing:** hash routes (`/#/…`). Every route works when opened or refreshed directly on any static host (GitHub Pages, Netlify, Vercel, `vite preview`) without server rewrite rules and regardless of the deploy sub-path (`base: "./"`).
+- **Identity:** warm paper (ivory/beige), ink, restrained burgundy/plum accents, muted olive; Playfair Display for headlines, Cormorant Garamond italic for standfirsts/pull quotes, Inter for body/navigation.
+- **Honesty labels:** the Ha Den feature is reporting-based content from the supplied PDF. Every other story is **sample editorial writing created for this demonstration** (`sample: true`, “Editorial sample” pill on the article page and a closing note) — general editorial discussion, no invented interviews, quotes, statistics or sources. Team names are fictional sample staff; contact details and social links are marked as placeholders.
+- **Photography:** every secondary article uses **real photographs** (not AI-generated, no AI illustrations), stored locally in `public/images/articles/`, credited under each image. Sources, creators, licences and required attribution are recorded in [`docs/image-sources.md`](docs/image-sources.md); editorial notes and references are in [`docs/editorial-references.md`](docs/editorial-references.md).
 
 ---
 
-## 1. Chạy dự án
-
-Yêu cầu: Node.js ≥ 20.19 (đã thử với Node 22.17), npm.
+## 1. Run
 
 ```bash
 cd "c:/Users/LAPTOP/OneDrive/Desktop/vscode/web1"
 npm install
-npm run dev
-# → http://localhost:5173
+npm run dev        # → http://localhost:5173  (#/ = homepage)
 ```
 
-### Build production
+**Production build**
 
 ```bash
-npm run build      # tsc --noEmit && vite build → thư mục dist/
-npm run preview    # xem bản build tại http://localhost:4173
+npm run build      # tsc --noEmit && vite build → dist/
+npm run preview    # → http://localhost:4173
 ```
 
-`vite.config.ts` dùng `base: "./"` nên thư mục `dist/` có thể đặt ở bất kỳ thư mục con nào trên hosting tĩnh (không cần cấu hình lại). File gốc trong `dist/assets/img`, `dist/assets/video` được sinh từ `public/assets/`.
-
-### Tạo lại tài nguyên tối ưu (tuỳ chọn)
-
-Các ảnh/video gốc trong `Ảnh/`, `Video/` **không bị chỉnh sửa**. Script `scripts/build-assets.py` đọc chúng (chỉ đọc), crop, chuyển WebP nhiều kích thước và transcode video sang H.264 đặt trong `public/assets/`:
+**QA scripts** (Playwright driving installed Microsoft Edge)
 
 ```bash
-pip install Pillow pillow-heif imageio-ffmpeg
-npm run assets
+npm run qa:test    # 115 checks: feature page, game playthrough, magazine pages, photos/credits, mobile, overflow sweep, reduced motion
+npm run qa:game    # plays the whole game and screenshots each scene (feature route)
+npm run qa:mag     # screenshots every magazine route (W/H/TAG/ONLY env vars supported)
+npm run qa:shots   # screenshots the feature page
+npm run assets     # rebuild optimised images/video from originals (optional; Pillow, pillow-heif, imageio-ffmpeg)
 ```
 
-### Kiểm thử QA tự động (tuỳ chọn)
-
-```bash
-npm run dev          # hoặc npm run preview (đặt URL=http://localhost:4173/)
-npm run qa:test      # 50 kiểm tra tương tác / responsive / reduced-motion, gồm 1 lượt chơi game đầy đủ (Playwright + Microsoft Edge)
-npm run qa:game      # chơi hết game 3 cảnh và chụp ảnh từng màn (garden, sort, workshop, bar, recipe, pause…)
-npm run qa:shots     # chụp ảnh desktop; đổi W/H/TAG: W=390 H=844 TAG=mob npm run qa:shots
-```
+Use `URL=http://localhost:4173/ npm run qa:test` to test the production build.
 
 ---
 
-## 2. Cấu trúc thư mục
+## 2. Routes
 
-```text
-web1/
-├─ Layout mẫu.png / Nội dung báo.pdf / Ảnh/ / Video/   (tài nguyên gốc — không sửa)
-├─ index.html
-├─ package.json · tsconfig.json · vite.config.ts
-├─ public/
-│  ├─ favicon.svg
-│  └─ assets/
-│     ├─ img/*.webp            (ảnh đã tối ưu, 1–2 kích thước mỗi ảnh)
-│     └─ video/ha-den-bar-loop.mp4
-├─ scripts/
-│  ├─ build-assets.py          (pipeline ảnh + video)
-│  ├─ qa-test.mjs              (kiểm thử tương tác/responsive + lượt chơi game)
-│  ├─ qa-game.mjs              (chơi hết game và chụp ảnh từng màn)
-│  └─ qa-shot.mjs              (chụp ảnh kiểm tra giao diện)
-└─ src/
-   ├─ main.tsx · App.tsx · vite-env.d.ts
-   ├─ data/content.ts          (toàn bộ nội dung biên tập)
-   ├─ game/
-   │  ├─ data.ts               (dữ liệu game: 12 nguyên liệu, 5 công thức, gợi ý bước chơi)
-   │  └─ art.tsx               (toàn bộ hình vẽ SVG của game — không dùng emoji)
-   ├─ lib/ (assets.ts, css.ts, scroll.ts)
-   ├─ hooks/ (useReveal.ts, useReducedMotion.ts)
-   ├─ components/
-   │  ├─ TopBar.tsx            (thanh đọc + progress + overlay Index)
-   │  ├─ Hero.tsx              (tiêu đề đổ "rượu" + 2 plate nho parallax)
-   │  ├─ KickerRow.tsx · Picture.tsx · VietnamMap.tsx
-   │  ├─ StorySection.tsx      (01 Place + bản đồ VN 3 marker)
-   │  ├─ PerspectiveSection.tsx (02 Before/After kéo + pull quote)
-   │  ├─ CraftSection.tsx      (03 biểu đồ giá, vòng mùa vụ, 4 công đoạn, In the making)
-   │  ├─ AfterDarkSection.tsx  (04 After dark, dải cinematic, Behind the bar + video)
-   │  ├─ AnatomySection.tsx    (The serve: ly vẽ nét + 5 thành phần)
-   │  ├─ RoadSection.tsx       (3 thách thức B2B)
-   │  ├─ PlaySection.tsx       (05 khung section + ghi chú disclaimer)
-   │  ├─ BrewingGame.tsx       (game Say Nho Em Winery: 3 cảnh, kéo-thả, modal, công thức)
-   │  ├─ ClosingSection.tsx    (banner chốt, The final note, footer)
-   │  └─ BackToTop.tsx
-   └─ styles/ (tokens, base, topbar, hero, story, perspective, craft, afterdark, anatomy, road, play, game, closing)
-```
+| Route | Page | Notes |
+|---|---|---|
+| `#/` | **HomePage** | Hero (Ha Den feature), Latest stories, Editor's picks, Category highlights (interactive tabs), Newsletter |
+| `#/articles/more-than-wine` | **FeaturePage** | The existing Ha Den long-form feature, kept intact (chapters, video, game) |
+| `#/articles/:slug` | **ArticlePage** | Reusable detail template for the 8 sample stories (real photos, credits, sources); unknown slug → NotFound |
+| `#/categories` | **CategoriesPage** | All 9 stories; 7 wine-category chips + search; state lives in the URL (`?cat=…&q=…`), survives refresh |
+| `#/about` | **AboutPage** | Mission, coverage, values, sample team, placeholder contact |
+| `*` | **NotFoundPage** | Friendly 404 with links home / to categories |
+
+Navigation (consistent on every page, from `SiteHeader`): **Home · More Than Wine · Categories · About Us** + Search + responsive menu. Header search opens an overlay with live results across titles, subtitles, excerpts, categories, tags and body text (accent-insensitive); Enter or “See all results” opens `/categories?q=…`.
 
 ---
 
-## 3. Bảng mapping ảnh / video theo section
+## 3. Publication structure (homepage)
 
-| # | Section | Tài nguyên cần có | File nguồn thực tế | File đã dùng trong `public/assets/` | Cách hiển thị |
+1. **Header** — thin issue strip (sample publication · Vol. 01 — Issue 02 · Hanoi · Vietnam), wordmark “Vine & Paper”, nav, search button, mobile menu.
+2. **Hero / featured story** — “More than wine: Ha Den Grape Liquor” with hero-vine photo, category, date, read time, excerpt, “Read the feature”.
+3. **Latest stories** — newspaper grid: one lead card (2×2) + four standard cards; image, category, headline, excerpt, date, read time.
+4. **Editor's picks** — large special-feature card (Ha Den, bar photo) + numbered list of three picks.
+5. **Category highlights** — tabbed preview of all 7 wine sections (buttons really swap cards, each shows its real photos); each tab links to the filtered Categories page.
+6. **Newsletter** — local validation + mock success; nothing is sent or stored.
+7. **Footer** — brand & description, Explore links, all Sections, placeholder contact/social, copyright, back-to-top.
+
+Other pages: **Categories** (search field, 8 filter chips with counts — All + 7 sections, result count, “Clear filters”, empty state, 3-col grid), **About Us** (intro + facts, mission, 7 wine sections, 4 editorial values, sample team, placeholder contact), **Article** (breadcrumb, section + “Editorial sample” pills, headline, standfirst, author/date/read time, 16:9 hero photograph with caption + credit, sticky aside with section/filed/reading time/back link, drop-cap body, section headings, pull quote, inline photographs with captions + credits, tags linking to search, sources & further reading, prev/next, related stories, editorial-sample end note, reading progress bar), **404**.
+
+---
+
+## 4. Wine articles (8 sample editorial stories + feature)
+
+| # | Title | Section | Date | Author (sample staff) | Photos |
 |---|---|---|---|---|---|
-| 00 | Hero — ảnh chính | Ảnh vườn nho Hạ Đen (nền cho hero) | `Ảnh/20231021_162046.jpg` (ngang, 4000×2252) | `img/hero-vine-800.webp`, `hero-vine-1400.webp`, `hero-vine-2000.webp` | Ảnh ngang 16:9 đặt **dưới tiêu đề**, tách hẳn khỏi chữ (tiêu đề nằm trên nền ivory, không đè lên ảnh); khung có 4 góc ngoặc trắng; `fetchpriority=high`, eager |
-| 00 | Hero — hai bên | Chùm nho Hạ Đen hai bên, cuộn xuống thì mất | `Ảnh/20231021_165121.jpg` (trái), `Ảnh/20231021_165138.jpg` (phải) | `hero-grape-left-520/820.webp`, `hero-grape-right-520/820.webp` | Hai "plate" ảnh có khung giấy, trôi ngược + mờ dần theo scroll (parallax), ẩn < 1180px |
-| 01 | Place (`#place`) | Bản đồ minh họa VN, 3 điểm trồng nho, Phú Thọ nhấn mạnh + nhấp nháy | Đường biên Việt Nam từ dữ liệu Natural Earth (đơn giản hóa bằng Douglas–Peucker, 333 điểm) | inline trong `VietnamMap.tsx` | Đúng hình chữ S của Việt Nam (kèm Phú Quốc, Côn Đảo); 3 marker theo toạ độ thật: Phú Thọ (vòng pulse đỏ, ghi chú Lam Thao Cooperative / 04 ha), Đà Lạt, Ninh Thuận |
-| 01 | Place — ảnh vườn | Ảnh vườn nho, chùm nho | `Ảnh/20231021_162718.jpg`; `Ảnh/20231021_164122.jpg` | `story-canopy-800/1600.webp`; `story-basket-480/760.webp` | Ảnh canopy 16:9 đặt **ngay cạnh mục “04 ha of Ha Den grapes”** ở cột trái; ảnh giỏ nho 4:5 đặt dưới bản đồ cột phải; caption + reveal clip |
-| 02 | Perspective (`#perspective`) | Khung kéo Before/After: trái = bao bì chai, phải = nồng độ / nguyên liệu / vị | `Ảnh/486792147_649074524547142_6758465885361094150_n.jpg` (590×453, nền trắng) | `packaging-590.webp` | Panel kéo bằng chuột/cảm ứng, hỗ trợ bàn phím (role slider); ≥ 901px là slider, ≤ 900px xếp 2 khối Before → After |
-| 02 | Perspective — quote | Pull quote "A different way to think about the grape." | Nội dung brief | — | Band nền beige, Cormorant Garamond italic |
-| 03 | Craft — Visual data 01 | Biểu đồ 3 cột giá nho | Số liệu PDF (150.000 / 60.000–70.000 / 20.000–30.000 ₫/kg) | HTML/CSS + SVG hatch | Cột cao tỉ lệ thuận, phần khoảng giá là dải gạch chéo; animate khi vào khung nhìn |
-| 03 | Craft — Visual data 02 | Visual mùa vụ (vụ hè nhiều hơn, vụ đông ít hơn) | Số liệu PDF | SVG inline trong `CraftSection.tsx` | Vòng 12 tháng: vòng ngoài "năm thường" 2 vụ (hè lớn, đông nhỏ), vòng trong 2026 chỉ còn 1 vụ kết thúc cuối 6 – đầu 7 |
-| 03 | Craft — 4 công đoạn | 4 ảnh minh họa công đoạn | 01: không có ảnh hấp gạo → **minh họa nét SVG tự vẽ**; 02: `Ảnh/IMG_4712.HEIC`; 03: `Ảnh/IMG_4718.HEIC`; 04: `Ảnh/IMG_4719.HEIC` | 02: `stage-fermentation-640/1100.webp`; 03: `stage-steeping-640/1100.webp`; 04: `stage-blending-640/1100.webp` | Lưới 4 cột (2 cột tablet, 1 cột mobile); ảnh 4:3 `object-fit: cover`; 01 ghi nhãn "Illustration" vì không phải ảnh thật |
-| 03 | Craft — In the making | Video sản xuất trong xưởng *(ghi chú đỏ)* | **Không có video xưởng** → dùng ảnh `Ảnh/IMG_4725 (1).JPG` | `making-workshop-900/1178.webp` | Ảnh still 16:10 lớn + nhãn "Workshop still"; cột phải là câu trích Owner (PDF) |
-| 04 | After dark — dải cinematic | Ảnh quầy bar, ánh sáng cinematic | `Ảnh/20261216_201347.jpg` (có bartender + chai + cocktail) | `afterdark-band-1200/2000.webp` | Ảnh full-bleed, gradient tối hai mép, caption "Bar Station, Hanoi" |
-| 04 | Behind the bar — media dọc | Ảnh/video chai rượu tại quán bar | `Video/20261216_201353.mp4` (HEVC 1080×1920 ×oay, 4.4s, có tiếng) | `video/ha-den-bar-loop.mp4` (H.264, 1080×1920, **bỏ audio**), poster `bar-video-poster-540/1080.webp` | Video dọc khung 9:13, poster sẵn, tự phát **muted + loop** khi vào khung nhìn (IntersectionObserver), nút Play/Pause, sticky ở desktop; không autoplay khi `prefers-reduced-motion` |
-| The serve | Anatomy of a cocktail | Ảnh cocktail + sơ đồ ly với 5 callout thành phần | `Ảnh/20261216_201854.jpg`; ly vẽ SVG | `anatomy-cocktail-700/1200.webp` | Ảnh 4:3 bên trái; bên phải là ly highball vẽ nét + 5 dòng gọi tên thành phần (không tỷ lệ pha chế) |
-| The road to B2B | 3 cột thách thức B2B *(ghi chú đỏ)* | Nội dung PDF "Promise, caveats, and the road to B2B" | — | — | 3 cột với đường kẻ trên, icon nét mảnh (tròn / thoi / hoa thị) |
-| 05 | Explore — A moment to play | Game tương tác *(ghi chú đỏ)* | Script HTML game “Say Nho Em Winery” do nhóm biên tập cung cấp → viết lại thành React + TS, thay emoji bằng SVG, khoác lại giao diện theo palette của site | `src/game/data.ts`, `src/game/art.tsx`, `src/components/BrewingGame.tsx`, `src/styles/game.css` | Game 3 cảnh: **1 · Vineyard** (kéo 3 chùm nho vào giỏ → cửa xưởng), **2 · Workshop** (phân loại nho, củi → lò hơi, thổi lửa, men → nồi hấp, mini-game nhiệt độ 30–35°C, bã → nồi chưng cất, tinh chất → thùng ủ, tua 6 tháng), **3 · Cocktail bar** (12 nguyên liệu, pha ly, 5 công thức mở khóa dần, sổ công thức có gợi ý hương vị). Kéo-thả bằng chuột/cảm ứng **hoặc** chạm chọn rồi chạm đích; hỗ trợ bàn phím Enter/Space; có Pause / Play again |
-| — | Closing banner | 1 ảnh chốt | `Ảnh/20231021_162050.jpg` | `closing-banner-1400/2400.webp` | Banner ngang 2.87:1, caption |
-| — | Footer | Footer tối giản | — | — | Wordmark + 3 cột Story / Visuals / Publication + Back to top |
+| 1 | The Art of the Grape Harvest | Viticulture | 2026-12-22 | An Le | 3 |
+| 2 | Inside the Wine Cellar | Winemaking | 2026-12-19 | Duc Pham | 2 |
+| 3 | Learning to Taste Wine | Wine Culture | 2026-12-16 | Mai Nguyen | 2 |
+| 4 | The World's Great Wine Regions | Travel & Regions | 2026-12-13 | Linh Tran | 2 |
+| 5 | The Story Behind the Bottle | Design & Heritage | 2026-12-10 | An Le | 3 |
+| 6 | From Grape to Glass | Winemaking | 2026-12-07 | Duc Pham | 4 |
+| 7 | Beyond the Wine Glass | Drinks & Mixology | 2026-12-04 | Mai Nguyen | 2 |
+| 8 | The Future of Sustainable Winemaking | Industry & Sustainability | 2026-11-29 | Linh Tran | 3 |
+| ★ | **More than wine — Ha Den Grape Liquor** *(feature)* | Drinks & Mixology | 2026-12-18 | Vine & Paper Editorial Desk | archive photos/video |
 
-**Ảnh trong `Ảnh/` không dùng:** `20231021_164150.jpg`, `20231021_165618.jpg` (chùm nho cận cảnh, trùng chủ đề với các ảnh đã chọn) và `20261216_201304.jpg` (ảnh chai tại quán bar — đã có video cùng cảnh và ảnh `20261216_201347.jpg`).
+Every sample story has a headline, standfirst, excerpt, 3+ sections, 5+ paragraphs, a pull quote, one or more inline photographs with captions and credits, tags, a conclusion, a "Sources & further reading" list (real organisations) and related stories. **Sections (7):** Viticulture · Winemaking · Wine Culture · Travel & Regions · Drinks & Mixology · Design & Heritage · Industry & Sustainability — every section has at least one story (Winemaking and Drinks & Mixology have two).
 
-**Quy ước crop ảnh:** tất cả toạ độ crop nằm trong `scripts/build-assets.py` (theo tỷ lệ trên ảnh đã xoay EXIF). Ảnh HEIC được đọc bằng `pillow-heif`, giữ đúng chiều xoay.
+**Photography:** 20 real photographs, each used once (no repeats), sourced from **Wikimedia Commons** via the Openverse / Commons APIs — licences limited to **CC0, Public Domain and CC BY** (commercial use + modification allowed; CC BY-SA / NC excluded). Files live in `public/images/articles/` (≤1600 px wide JPEG). Unsplash and Pexels were also tried first, but both blocked automated access in this environment (bot challenge / HTTP 403), so Wikimedia Commons was used as the preferred open alternative. Attribution is shown on every image (e.g. "Photo: Name / CC BY 2.0, via Wikimedia Commons") and documented in [`docs/image-sources.md`](docs/image-sources.md).
 
----
+## 5. Created / modified files
 
-## 4. Tài nguyên còn thiếu / chưa khớp ghi chú đỏ (báo cáo trung thực)
+**New**
+- `src/data/site.ts` — publication identity, nav, footer/contact placeholders, values, sample team, newsletter copy.
+- `src/data/categories.ts` — the 7 wine sections with blurbs.
+- `src/data/articles.ts` — `FEATURE` metadata, 8 sample wine articles with photo blocks + sources, helpers (`formatDate`, `latestStories`, `articlesByCategoryId`, `relatedArticles`, `neighbours`, `searchArticles`). `src/data/categories.ts` holds the 7 wine sections; `src/data/site.ts` the wine-focused identity.
+- `public/images/articles/` — the 20 local article photographs (real photos, credited); `docs/image-sources.md`, `docs/editorial-references.md` — attribution and editorial documentation.
+- `scripts/qa-mag-shots.mjs` — screenshots of all magazine routes (now wine articles).
+- `src/components/SiteHeader.tsx` — sticky publication header, desktop nav, search overlay (portaled to `<body>`), mobile menu.
+- `src/components/SiteFooter.tsx`, `NewsletterSection.tsx`, `ArticleCard.tsx` (+ `ArticleThumb`), `CategoryHighlights.tsx`.
+- `src/hooks/usePageMeta.ts` — per-route title + meta description.
+- `src/pages/HomePage.tsx`, `CategoriesPage.tsx`, `AboutPage.tsx`, `ArticlePage.tsx`, `FeaturePage.tsx`, `NotFoundPage.tsx`.
+- `src/styles/site.css` (chrome, home, cards, newsletter), `src/styles/pages.css` (categories, about, article template).
+- `scripts/qa-mag-shots.mjs` — screenshots of all magazine routes.
 
-1. **Video sản xuất trong xưởng** (ghi chú đỏ ở khối media lớn, Section 04 Craft): thư mục `Video/` chỉ có duy nhất 1 video, không phải cảnh xưởng. → Đã thay bằng ảnh still chất lượng cao `IMG_4725 (1).JPG` (công nhân, nồi chưng cất bốc hơi, dãy thùng phuy) + nhãn "Workshop still", **không giả làm video**. Khối vẫn giữ vị trí và bố cục như layout.
-2. **Video pha chế tại quán bar** (ghi chú đỏ ở Section Anatomy): video duy nhất là cảnh tĩnh chai + shot + highball tại quầy bar (4.4s, dọc, máy đẩy nhẹ) — **không phải quá trình pha chế**. Video được dùng ở vị trí phù hợp nhất theo nội dung thực tế: "Behind the bar" (đúng khung ảnh dọc "chai rượu tại quán bar"). Section Anatomy dùng ảnh `20261216_201854.jpg` (highball + ly coupe cạnh nhau).
-3. **Video bartender**: không có. Ảnh `20261216_201347.jpg` có bartender tại quầy nên được dùng làm dải cinematic After dark.
-4. **Ảnh người trồng nho**: không có trong archive (chỉ có bàn tay hái nho trong `20231021_162718.jpg`, công nhân xưởng trong `IMG_4725 (1).JPG`, bartender trong 2 ảnh quán bar).
-5. **Ảnh công đoạn hấp gạo nếp / nồi hơi củi** (công đoạn 01): không có → dùng minh họa nét SVG tối giản, ghi rõ nhãn "Illustration" (đúng cho phép của đề bài: không tạo ảnh giả rồi trình bày như ảnh thật).
-6. **Ảnh từng nguyên liệu cocktail** (Gordon's Gin, chanh tươi, Schweppes soda, màu): không có → phần Anatomy dùng sơ đồ ly SVG + danh sách 5 thành phần thay vì ảnh nguyên liệu rời.
-7. **Ảnh chai trên nền trắng** chỉ có 1 file độ phân giải thấp 590×453 → chỉ dùng ở panel Before kích thước ~212px, không phóng to thành ảnh lớn.
-8. **Bản đồ / minh họa gốc** không được cung cấp → bản đồ VN, ly cocktail, nồi hấp, biểu đồ, vòng mùa vụ đều là SVG/CSS tự dựng.
+**Modified**
+- `src/App.tsx` — router (`HashRouter` routes, shared `SiteLayout` with header/footer/BackToTop, instant scroll-to-top, article route wrapper).
+- `src/main.tsx` — `HashRouter`, new stylesheets; `index.html` — publication title/description.
+- `src/components/ClosingSection.tsx` — feature closing keeps “The final note” only; the old feature footer was replaced by the publication `SiteFooter`.
+- `src/components/TopBar.tsx` + `src/styles/topbar.css` — reading bar now sits below the sticky header, skin probe moved below both bars, scroll offset for chapter jumps widened.
+- `src/styles/tokens.css/.base.css` — `--hdr-h` (96px desktop / 56px ≤960px), scroll-padding, `.sr-only`.
+- `scripts/qa-test.mjs` (rewritten for the wine publication, 115 checks), `scripts/qa-game.mjs`, `scripts/qa-shot.mjs` (navigate to the feature route), `src/styles/pages.css` (photo + credits + sources styles), `package.json`, `index.html`, `README.md`. The earlier SVG editorial illustrations (`ArticleArt.tsx`) were removed — the secondary articles now use real photography only.
 
-### Các điểm đối chiếu nội dung cần lưu ý
-
-- **Giá nho Hạ Đen tươi:** ghi chú đỏ trong layout ghi "150–200k/kg", còn PDF ghi "about VND 150,000 per kilogram" và đề bài ghi "khoảng 150.000 VNĐ/kg". Website dùng **150.000₫/kg** theo PDF (không tự nới thành 150–200k).
-- **"Three ways to see it."**: tiêu đề giữ theo layout; nội dung 3 cột là **3 thách thức khi lên B2B** theo đúng ghi chú đỏ ("Bố cục này để chèn 3 thách thức khi lên B2B") và mục "Promise, caveats, and the road to B2B" của PDF (Product role & colour / Bar-ready packaging / Production consistency), không phải 3 card thương mại.
-- **Vòng mùa vụ**: chữ trên biểu đồ lấy theo PDF ("The vineyard normally yields two harvests a year." / "In 2026, it brought just one, ending between late June and early July."); vị trí các cung tháng chỉ là minh họa và có ghi chú "Arc positions are illustrative." ngay dưới legend.
-- **Nhãn bản đồ**: chỉ giữ các địa danh có trong PDF (Phú Thọ – Lâm Thao Cooperative – four hectares of Hạ Đen grapes; Đà Lạt; Ninh Thuận) và ghi chú "Illustrative — not to scale".
-- **Chính tả**: dùng chính tả US (flavor, color, labeling, specialized, liters, high-proof) để khớp nguyên văn PDF. Toàn bộ tên riêng và từ tiếng Việt trên web viết **không dấu** theo bản PDF/layout: `Ha Den`, `Lam Thao`, `Phu Tho`, `Da Lat`, `Ninh Thuan`, `Viet Nam`, `ru ngam` (kể cả tiêu đề, bản đồ, alt text và game).
-- **Tỷ lệ cocktail:** không đưa ra tỷ lệ nào; ghi rõ "Improvised on the spot; no fixed ratio is given."
-- **Video gốc** là HEVC (Main), có rotation −90° và audio AAC. Đã transcode sang H.264 yuv420p + faststart và **bỏ audio** để đảm bảo phát trên mọi trình duyệt và không bao giờ tự phát âm thanh.
-- **Game “A moment to play”:** giữ nguyên cơ chế, trình tự và nội dung 5 công thức của script gốc, nhưng (a) viết lại thành component React + TypeScript có state machine, timer được dọn đúng khi pause/reset/unmount, modal portal ra `<body>` để không bị thanh đọc che; (b) thay toàn bộ emoji bằng SVG vẽ nét cùng palette site (kem – hổ phách – mận – burgundy – xanh két), nền 3 cảnh vẽ SVG theo tinh thần “vườn lúc chạng vạng – xưởng đèn vàng – quầy bar tối”; (c) đổi cách gọi “grape wine” → “Hạ Đen grape liquor” cho khớp luận điểm của bài (“It looks like wine, but it isn’t”); (d) tốc độ kim nhiệt giảm từ 2.8%/20 ms xuống 1.35%/20 ms để vùng xanh 30–35°C thao tác được thoải mái; (e) thêm đường thao tác bằng **chạm chọn + chạm đích** và bàn phím (Enter/Space) song song với kéo-thả; (f) công thức trong game ghi rõ là hư cấu của game, không phải tỷ lệ đo được từ buổi thử bar. Ngoài layout gốc, game được bọc trong khung tối cùng tiêu đề section “A moment to play.”
-- **Lợi ích UX ngoài layout:** thanh đọc cố định (progress + điều hướng chương + tự đổi skin sáng/tối), overlay Index cho mobile (Esc để đóng, khoá scroll, trả focus), nút Back to top nổi, lightbox không dùng vì ảnh đã đủ lớn trong bố cục.
+**Preserved untouched:** `src/data/content.ts`, all feature section components (`Hero`, `StorySection`, `VietnamMap`, `PerspectiveSection`, `CraftSection`, `AfterDarkSection`, `AnatomySection`, `RoadSection`, `PlaySection`, `BrewingGame`, game data/art) and their styles, `public/assets/**`, `scripts/build-assets.py`, the original archive (`Ảnh/`, `Video/`, PDF, layout).
 
 ---
 
-## 5. Báo cáo kiểm tra (Phase 4)
+## 6. Preserved Ha Den feature
 
-Chạy `npm run qa:test` trên **bản build production** (`http://localhost:4173`): **50/50 kiểm tra đạt** (bản cập nhật có game). Ngoài ra `npm run qa:game` chơi hết 3 cảnh và chụp ảnh từng màn ở desktop 1366×900 và mobile 390×844, không có console error.
+Rendered at `/#/articles/more-than-wine` through `FeaturePage` inside the publication layout (header above, footer below). Unchanged experience: liquid-fill hero title + grape plates, Vietnam map with 3 markers, draggable Before/After, price chart + harvest dial, four craft stages + “In the making”, After-dark film with the muted looping bar video, cocktail anatomy, “Three roads to B2B”, the **Say Nho Em Winery** game (3 scenes, tap/click + drag, temperature mini-game, 5 recipes), closing banner + final note. The feature's own reading bar (chapter links + Index overlay + progress) still works under the site header.
 
-| Hạng mục | Kết quả |
-|---|---|
-| TypeScript `tsc --noEmit` | ✅ 0 lỗi |
-| `npm run build` | ✅ thành công (JS ~289 kB → gzip 89 kB; CSS ~63 kB → gzip 12 kB) |
-| Console error / pageerror (desktop + mobile) | ✅ không có |
-| Request lỗi | Chỉ có `ERR_ABORTED` của video khi Chromium chủ động huỷ request range sau khi đã lấy metadata/hoặc khi video ra khỏi khung nhìn — không phải 404; video phát bình thường (kiểm chứng bằng test autoplay + currentTime tăng) |
-| Overflow ngang | ✅ 0 px ở 360, 390, 768, 1024, 1280, 1366, 1440, 1920 |
-| Hero liquid-fill | ✅ animation chạy xong về trạng thái đổ đầy; có fallback khi font chưa sẵn sàng; reduced-motion hiển thị đầy ngay |
-| Before/After | ✅ kéo chuột đổi clip-path + aria-valuenow; bàn phím ←/→ ±4; mobile/tablet (≤900px) xếp 2 khối đọc được |
-| Video bar film | ✅ autoplay muted + loop khi vào khung nhìn; Pause/Play hoạt động; reduced-motion không autoplay; có poster |
-| Game Say Nho Em Winery | ✅ kéo-thả chuột đưa 1 chùm nho vào giỏ; chạm chọn cho 2 chùm còn lại; modal phân loại nho mở/đóng đúng; củi → lò hơi → thổi lửa → men → mini-game nhiệt độ (chốt trong vùng xanh) → bã → nồi chưng cất → popup → tinh chất → thùng ủ → tua 6 tháng → mở thùng → vào cocktail bar; pha 4 nguyên liệu → "Shake & serve" khớp Crimson Sour → mở khóa công thức (1/5) → tab công thức khóa hiện slot; Esc đóng sổ; Pause/Resume; mobile 390px: chuyển cảnh, mở/đóng sổ công thức, không tràn ngang |
-| Top bar | ✅ xuất hiện sau hero; click link cuộn tới đúng section (cách đỉnh 64px); đổi skin tối/sáng theo chương; trạng thái active |
-| Index overlay (mobile) | ✅ mở 8 mục, khoá scroll, Esc đóng, click mục cuộn đúng chương + trả scroll/focus |
-| Back to top | ✅ nút nổi + nút trong footer |
-| Reduced motion | ✅ tắt mọi animation/parallax/autoplay; mọi nội dung reveal hiển thị ngay |
-| Font | ✅ Playfair Display / Cormorant Garamond / Inter (tự host) tải đúng; nội dung web dùng tên riêng không dấu theo PDF/layout |
-| Ảnh | ✅ tất cả `alt` có nghĩa; ảnh trang trí (plate nho) `alt=""` + `aria-hidden`; `width/height` chống layout shift; ảnh dưới màn hình `loading="lazy"`; ảnh trong khối clip-reveal tải `eager` để không bị "kẹt" lazy-load khi clip đóng |
-| Tương phản | Chỉnh `--muted` → `#69675e` để chữ nhãn nhỏ trên nền ivory đạt ~4.8:1 |
+Asset mapping and content-fidelity notes from the original README remain valid (summary):
+- Hero: `Ảnh/20231021_162046.jpg` → `hero-vine-*.webp` (photo below the title, no overlap); side plates `20231021_165121/165138.jpg`.
+- Place: map drawn from Natural Earth boundary data (simplified, Phu Quoc + Con Dao), markers at real coordinates; photos `20231021_162718.jpg` (canopy, beside “04 ha”) and `20231021_164122.jpg` (basket, under map).
+- Perspective: packaging `486792147_…jpg` → `packaging-590.webp`; Craft: `IMG_20261223_175800.jpg` (steaming rice), `IMG_4712/4718/4719.HEIC` + workshop still `IMG_4725 (1).JPG` (workshop video was not supplied); After dark: `20261216_201347.jpg` band; Behind the bar: `Video/20261216_201353.mp4` transcoded to H.264, audio removed, autoplay muted in view, poster.
+- Body copy is taken from the report PDF verbatim wherever possible (US spelling; proper names without diacritics as in the PDF/layout: Ha Den, Lam Thao, Phu Tho, Da Lat, Ninh Thuan, Viet Nam, ru ngam); headings/labels/captions follow the layout; extra editorial sentences were removed. Known missing assets: workshop video, bartending video, individual cocktail-ingredient photos, map/illustration originals.
 
-Kiểm tra trực quan đã chụp ở: 1366×900 (desktop), 768×1024 (tablet), 390×844 (mobile) — so với layout mẫu về thứ tự section, nền sáng → tối → sáng, tỷ lệ tiêu đề, khoảng trắng và nhịp từng chương.
+---
+
+## 7. QA results
+
+Run on dev (`:5173`) and on the production build (`:4173`): **`RESULT: 115 passed, 0 failed`**, no console errors.
+
+- **Feature page:** hero fill animation, fonts, Before/After drag + keyboard, video autoplay/pause/play, **complete game playthrough**, reading-bar nav below the header, light/dark skin, back-to-top.
+- **Magazine:** homepage hero + latest grid (5) + picks + 7 wine category tabs (tab really swaps cards) + "View all" deep link; Categories page 9 stories, 8 chips, filters (Winemaking 2, Travel & Regions 1), empty state, clear filters, search "cellar", URL sync + refresh persistence; article template (headline, sample label, body, headings, pull quote, figure + captions, **photo credits**, **sources list**, hero photo loads, tags, 3 related, prev/next + scroll reset, back link); **all 8 wine articles opened and validated** (headings, paragraphs, quotes, figures, credits, sources, loaded hero photo); header search (open, live results "harvest", Esc, suggestion chip "Cellar", Enter → `/categories?q=…`, empty message); newsletter (error empty, error malformed, success + input cleared); About page (7 sections listed, fictional team note, placeholders); 404; direct load + refresh of an article URL.
+- **Mobile 390×844:** feature overflow, reading-bar index overlay, stacked comparator, game at phone width, homepage overflow, mobile menu, search from menu, category chip filter, article & about overflow.
+- **Overflow sweep:** 5 routes × 7 widths (360, 390, 768, 1024, 1280, 1440, 1920) → 0 px.
+- **Reduced motion:** feature fills instant, no hidden reveals, video not autoplaying; homepage content visible without scrolling.
+- Screenshots reviewed at 1440, 768, 390 and 360 for home, categories (all / filtered / searched), article, about, feature and overlays (search, mobile menu).
+
+## 8. Limitations
+
+- Sample wine articles are demonstration content; staff names are fictional; newsletter/contact/social details are placeholders (no backend, nothing is sent or stored).
+- Photographs are licensed from Wikimedia Commons (CC0 / Public Domain / CC BY); see `docs/image-sources.md` for per-file attribution. Some show identifiable winery names as neutral editorial illustration (no endorsement implied).
+- The Ha Den feature still lacks the workshop video and bartending video originally noted in the layout annotations (substitutes as described above).
+- Hash-based routing was chosen so every route opens and refreshes on any static host without rewrite rules; if clean paths are preferred later, switch `HashRouter` → `BrowserRouter` and add SPA fallback rewrites for the chosen host.
+- `react-router-dom` adds about 43 kB gzipped to the bundle (total JS 146 kB gzipped).

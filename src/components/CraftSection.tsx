@@ -121,67 +121,6 @@ function HarvestDial() {
   );
 }
 
-/* ———————————————————————— Stage 01 line illustration ———————————————————————— */
-
-function SteamerIllustration() {
-  return (
-    <svg
-      className="steamer"
-      viewBox="0 0 400 300"
-      role="img"
-      aria-label="Line illustration: tiers of a steamer and a covered pot over a firewood-heated stove, with steam rising."
-    >
-      {/* steam */}
-      <g fill="none" stroke="rgba(32,37,34,0.42)" strokeWidth="1.2" strokeLinecap="round" aria-hidden="true">
-        <path d="M174 90 C164 77 184 69 174 55 C166 44 179 37 175 27" />
-        <path d="M200 84 C190 69 212 61 201 47 C194 37 206 29 203 19" />
-        <path d="M226 90 C218 79 236 71 227 59 C220 49 232 43 228 33" />
-      </g>
-
-      {/* lid + steamer tiers + pot */}
-      <g fill="#F3EFE5" stroke="#2B2F2A" strokeWidth="1.3" strokeLinejoin="round" strokeLinecap="round" aria-hidden="true">
-        <rect x="195" y="86" width="10" height="10" rx="4" />
-        <path d="M134 120 Q200 88 266 120 Z" />
-        <rect x="127" y="120" width="146" height="15" rx="2" />
-        <rect x="125" y="135" width="150" height="15" rx="2" />
-        <rect x="117" y="150" width="166" height="80" rx="14" />
-        <line x1="117" y1="160" x2="283" y2="160" />
-        <path d="M117 172 q-18 0 -18 12 q0 11 18 11" fill="none" />
-        <path d="M283 172 q18 0 18 12 q0 11 -18 11" fill="none" />
-      </g>
-      {/* tier stitch lines */}
-      <g stroke="rgba(32,37,34,0.28)" strokeWidth="1" aria-hidden="true">
-        <line x1="140" y1="127.5" x2="260" y2="127.5" strokeDasharray="1 6" strokeLinecap="round" />
-        <line x1="140" y1="142.5" x2="260" y2="142.5" strokeDasharray="1 6" strokeLinecap="round" />
-      </g>
-
-      {/* stove */}
-      <g fill="none" stroke="#2B2F2A" strokeWidth="1.3" strokeLinejoin="round" aria-hidden="true">
-        <path d="M128 230 H272 V254 H128 Z" fill="#EBE6DA" />
-        <path d="M164 254 V238 H236 V254" />
-      </g>
-      {/* fire */}
-      <g aria-hidden="true">
-        <path d="M181 253 C176 244 185 242 182 233 C191 239 192 247 188 253 Z" fill="#A34445" />
-        <path d="M200 253 C194 242 205 238 201 227 C212 235 213 246 208 253 Z" fill="#A34445" />
-        <path d="M217 253 C214 246 220 243 218 237 C225 242 225 248 222 253 Z" fill="#C58A4F" />
-      </g>
-
-      {/* firewood */}
-      <g fill="#EBE6DA" stroke="#2B2F2A" strokeWidth="1.3" aria-hidden="true">
-        <rect x="62" y="240" width="56" height="11" rx="5.5" />
-        <rect x="72" y="250" width="52" height="9" rx="4.5" />
-        <circle cx="62" cy="245.5" r="5.5" />
-        <circle cx="123" cy="250" r="5" />
-      </g>
-
-      {/* ground */}
-      <line x1="40" y1="260" x2="362" y2="260" stroke="rgba(32,37,34,0.35)" strokeWidth="1" aria-hidden="true" />
-      <line x1="40" y1="266" x2="362" y2="266" stroke="rgba(32,37,34,0.14)" strokeWidth="1" aria-hidden="true" />
-    </svg>
-  );
-}
-
 /* ———————————————————————— Section ———————————————————————— */
 
 export default function CraftSection() {
@@ -263,27 +202,20 @@ export default function CraftSection() {
           {stages.map((s, i) => (
             <li key={s.num} className="stage" data-reveal style={{ "--d": `${i * 0.07}s` } as CSSVars}>
               <div className="stage__media">
-                {s.media === "illustration" ? (
-                  <>
-                    <SteamerIllustration />
-                    <span className="stage__media-tag">{s.caption}</span>
-                  </>
-                ) : (
-                  <Picture
-                    name={s.src}
-                    widths={s.widths}
-                    sizes="(max-width: 640px) 92vw, (max-width: 1000px) 46vw, 290px"
-                    alt={s.alt}
-                    width={1100}
-                    height={825}
-                  />
-                )}
+                <Picture
+                  name={s.src}
+                  widths={s.widths}
+                  sizes="(max-width: 640px) 92vw, (max-width: 1000px) 46vw, 290px"
+                  alt={s.alt}
+                  width={1100}
+                  height={825}
+                />
               </div>
               <div className="stage__body">
                 <span className="stage__num">{s.num}</span>
                 <h4 className="stage__title">{s.title}</h4>
                 <p className="stage__text">{s.text}</p>
-                {s.media === "photo" && <p className="stage__caption">{s.caption}</p>}
+                <p className="stage__caption">{s.caption}</p>
               </div>
             </li>
           ))}

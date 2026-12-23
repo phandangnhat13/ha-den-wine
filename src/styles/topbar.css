@@ -1,7 +1,7 @@
 /* ———————————————————————— Fixed reading bar ———————————————————————— */
 .topbar {
   position: fixed;
-  inset: 0 0 auto 0;
+  inset: var(--hdr-h, 64px) 0 auto 0;
   z-index: 60;
   color: var(--ink);
   background: rgba(245, 242, 233, 0.86);

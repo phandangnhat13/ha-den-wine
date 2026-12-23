@@ -18,6 +18,17 @@ export default function TopBar() {
   const indexBtnRef = useRef<HTMLButtonElement>(null);
   const closeBtnRef = useRef<HTMLButtonElement>(null);
 
+  // On the feature page chapter jumps must clear both the publication header
+  // and this reading bar, so widen the scroll offset while the bar is mounted.
+  useEffect(() => {
+    const root = document.documentElement;
+    const prev = root.style.scrollPaddingTop;
+    root.style.scrollPaddingTop = "calc(var(--hdr-h, 64px) + 68px)";
+    return () => {
+      root.style.scrollPaddingTop = prev;
+    };
+  }, []);
+
   useEffect(() => {
     let raf = 0;
     const compute = () => {
@@ -29,7 +40,10 @@ export default function TopBar() {
       const progress = max > 0 ? Math.min(1, Math.max(0, y / max)) : 0;
       const scrolled = y > vh * 0.58;
 
-      // Which chapter sits under the top bar (drives the light/dark skin)?
+      // Which chapter sits under the reading bar (which itself sits below the
+      // sticky publication header)? Drives the light/dark skin.
+      const hdrH = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--hdr-h")) || 0;
+      const probeY = hdrH + 70;
       let dark = false;
       // Which chapter is the reader currently in (drives the active link)?
       let activeId = "";
@@ -38,7 +52,7 @@ export default function TopBar() {
         const el = document.getElementById(sid);
         if (!el) continue;
         const r = el.getBoundingClientRect();
-        if (r.top <= 72 && r.bottom > 72) dark = el.dataset.theme === "dark";
+        if (r.top <= probeY && r.bottom > probeY) dark = el.dataset.theme === "dark";
         if (r.top <= vh * 0.45) activeId = sid;
       }
       if (activeId === "serve" || activeId === "road") activeId = "after-dark";

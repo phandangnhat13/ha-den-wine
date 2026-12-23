@@ -4,7 +4,7 @@ import fs from "node:fs";
 
 const OUT = path.join(process.env.TEMP, "audit", "shots");
 const EDGE = "C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe";
-const URL = process.env.URL || "http://localhost:5173/";
+const URL = (process.env.URL || "http://localhost:5173/").replace(/#.*$/, "") + "#/articles/more-than-wine";
 const W = parseInt(process.env.W || "1366", 10);
 const H = parseInt(process.env.H || "900", 10);
 const TAG = process.env.TAG || "game";

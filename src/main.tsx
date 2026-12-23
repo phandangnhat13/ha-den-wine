@@ -1,5 +1,6 @@
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
+import { HashRouter } from "react-router-dom";
 
 // Self-hosted typefaces (no external font requests)
 import "@fontsource-variable/playfair-display";
@@ -25,6 +26,8 @@ import "./styles/road.css";
 import "./styles/play.css";
 import "./styles/game.css";
 import "./styles/closing.css";
+import "./styles/site.css";
+import "./styles/pages.css";
 
 import App from "./App";
 
@@ -40,6 +43,8 @@ if (document.fonts && document.fonts.ready) {
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
-    <App />
+    <HashRouter>
+      <App />
+    </HashRouter>
   </StrictMode>,
 );
