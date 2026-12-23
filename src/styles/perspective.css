@@ -21,7 +21,7 @@
 /* ——— Before / After comparator ——— */
 .ba {
   position: relative;
-  height: clamp(420px, 35vw, 480px);
+  display: grid;
   border: 1px solid var(--line);
   background: var(--cream-panel);
   overflow: hidden;
@@ -32,9 +32,12 @@
   isolation: isolate;
 }
 
+/* Both panes share one grid cell: the panel grows to fit the taller side,
+   so the "After" traits are never clipped at the bottom. */
 .ba__pane {
-  position: absolute;
-  inset: 0;
+  grid-area: 1 / 1;
+  position: relative;
+  min-width: 0;
 }
 
 .ba__pane--after {
@@ -48,10 +51,9 @@
 }
 
 .ba__side {
-  position: absolute;
-  top: 0;
-  bottom: 0;
+  position: relative;
   width: 50%;
+  height: 100%;
   padding: clamp(22px, 3vw, 42px) clamp(18px, 3.2vw, 46px);
   display: flex;
   flex-direction: column;
@@ -63,7 +65,7 @@
 }
 
 .ba__side--after {
-  right: 0;
+  margin-left: 50%;
   align-items: flex-end;
   text-align: right;
 }
@@ -329,6 +331,10 @@
 
   .ba__pane--before {
     order: -1;
+  }
+
+  .ba__side--after {
+    margin-left: 0;
   }
 
   .ba__pane--before {

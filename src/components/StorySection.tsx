@@ -28,10 +28,26 @@ export default function StorySection() {
                 {p}
               </p>
             ))}
-            <div className="story__stat" data-reveal style={{ "--d": "0.3s" } as CSSVars}>
-              <span className="story__stat-num">{STORY.stat.value}</span>
-              <span className="story__stat-unit">{STORY.stat.unit}</span>
-              <span className="story__stat-label">{STORY.stat.label}</span>
+
+            {/* "04 ha" and its canopy photo kept together */}
+            <div className="story__proof">
+              <div className="story__stat" data-reveal style={{ "--d": "0.3s" } as CSSVars}>
+                <span className="story__stat-num">{STORY.stat.value}</span>
+                <span className="story__stat-unit">{STORY.stat.unit}</span>
+                <span className="story__stat-label">{STORY.stat.label}</span>
+              </div>
+              <figure className="story__photo story__photo--canopy" data-reveal="clip" style={{ "--d": "0.12s" } as CSSVars}>
+                <Picture
+                  name="story-canopy"
+                  widths={[800, 1600]}
+                  sizes="(max-width: 900px) 54vw, 330px"
+                  alt={STORY.photos.canopy.alt}
+                  width={800}
+                  height={450}
+                  loading="eager"
+                />
+                <figcaption>{STORY.photos.canopy.caption}</figcaption>
+              </figure>
             </div>
           </div>
 
@@ -40,32 +56,18 @@ export default function StorySection() {
               <VietnamMap />
               <figcaption className="story__map-caption">{STORY.mapCaption}</figcaption>
             </figure>
-            <div className="story__photos">
-              <figure className="story__photo story__photo--canopy" data-reveal="clip">
-                <Picture
-                  name="story-canopy"
-                  widths={[800, 1600]}
-                  sizes="(max-width: 900px) 92vw, 400px"
-                  alt={STORY.photos.canopy.alt}
-                  width={800}
-                  height={450}
-                  loading="eager"
-                />
-                <figcaption>{STORY.photos.canopy.caption}</figcaption>
-              </figure>
-              <figure className="story__photo story__photo--basket" data-reveal="clip" style={{ "--d": "0.12s" } as CSSVars}>
-                <Picture
-                  name="story-basket"
-                  widths={[480, 760]}
-                  sizes="(max-width: 900px) 60vw, 170px"
-                  alt={STORY.photos.basket.alt}
-                  width={480}
-                  height={600}
-                  loading="eager"
-                />
-                <figcaption>{STORY.photos.basket.caption}</figcaption>
-              </figure>
-            </div>
+            <figure className="story__photo story__photo--basket story__basket-figure" data-reveal="clip" style={{ "--d": "0.12s" } as CSSVars}>
+              <Picture
+                name="story-basket"
+                widths={[480, 760]}
+                sizes="(max-width: 900px) 46vw, 220px"
+                alt={STORY.photos.basket.alt}
+                width={480}
+                height={600}
+                loading="eager"
+              />
+              <figcaption>{STORY.photos.basket.caption}</figcaption>
+            </figure>
           </div>
         </div>
       </div>

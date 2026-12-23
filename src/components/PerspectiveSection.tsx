@@ -13,7 +13,7 @@ const MAX = 92;
  * Right of the divider: the liquid's actual traits ("what you discover").
  */
 function BeforeAfter() {
-  const [split, setSplit] = useState(54);
+  const [split, setSplit] = useState(50);
   const [dragging, setDragging] = useState(false);
   const panelRef = useRef<HTMLDivElement>(null);
 
