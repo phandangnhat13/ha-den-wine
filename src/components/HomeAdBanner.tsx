@@ -11,7 +11,7 @@ export default function HomeAdBanner() {
       <div className="wrap home-ad__inner">
         <div className="home-ad__frame">
           <span className="home-ad__label">Advertisement</span>
-          <div className="home-ad__banner" data-reveal="fade">
+          <div className="home-ad__banner">
             <Picture
               name="home-ad-qc"
               widths={[728]}
