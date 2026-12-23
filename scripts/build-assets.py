@@ -39,8 +39,8 @@ OUT_VIDEO = ROOT / "public" / "assets" / "video"
 SPECS = {
     # --- Hero ---
     "hero-vine": ("20231021_162046.jpg", (0.0, 0.0, 1.0, 1.0), [800, 1400, 2000], 82),
-    # --- Homepage advertisement banner (supplied promo graphic, qc.webp) ---
-    "home-ad-qc": ("qc.webp", (0.0, 0.0, 1.0, 1.0), [730], 92),
+    # --- Homepage advertisement banner (supplied promo graphic, qc.jpg) ---
+    "home-ad-qc": ("qc.jpg", (0.0, 0.0, 1.0, 1.0), [728], 90),
     "hero-grape-left": ("20231021_165121.jpg", (0.0, 0.1286, 1.0, 0.8321), [520, 820], 80),
     "hero-grape-right": ("20231021_165138.jpg", (0.0, 0.2143, 1.0, 0.9179), [520, 820], 80),
     # --- 01 Place ---

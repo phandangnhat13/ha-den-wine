@@ -262,7 +262,7 @@ const hashOf = (page) => page.evaluate(() => decodeURIComponent(location.hash));
     (await page.locator(".home-ad__banner").isVisible()) &&
       (await page.locator(".home-ad__label").textContent()) === "Advertisement" &&
       (await page.locator(".home-ad__banner img").evaluate((el) => el.complete && el.naturalWidth >= 700)),
-    "Home: advertisement banner (qc.webp) sits above the hero with its label",
+    "Home: advertisement banner (qc.jpg) sits above the hero with its label",
   );
   ok((await page.locator(".home-hero__title").textContent())?.replace(/\s+/g, " ").trim() === "More than wine", "Home: hero presents the Ha Den feature");
   ok(
