@@ -40,10 +40,6 @@ export default function StorySection() {
               <VietnamMap />
               <figcaption className="story__map-caption">{STORY.mapCaption}</figcaption>
             </figure>
-            <p className="story__map-note" data-reveal>
-              {STORY.mapNote}
-            </p>
-
             <div className="story__photos">
               <figure className="story__photo story__photo--canopy" data-reveal="clip">
                 <Picture

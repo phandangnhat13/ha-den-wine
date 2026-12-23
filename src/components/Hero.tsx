@@ -78,24 +78,7 @@ export default function Hero() {
           />
         </figure>
 
-        <div className="hero__frame-wrap">
-          <figure className="hero__frame">
-            <Picture
-              name="hero-bottle"
-              widths={[760, 1400]}
-              sizes="(max-width: 720px) 62vw, (max-width: 1400px) 25vw, 340px"
-              alt="A bottle of Lâm Thao Hạ Đen grape liquor on a bar counter, beside a shot glass of amber spirit and a coral-red highball cocktail."
-              width={760}
-              height={1013}
-              loading="eager"
-              fetchPriority="high"
-            />
-            <span className="hero__corner hero__corner--tl" aria-hidden="true" />
-            <span className="hero__corner hero__corner--tr" aria-hidden="true" />
-            <span className="hero__corner hero__corner--bl" aria-hidden="true" />
-            <span className="hero__corner hero__corner--br" aria-hidden="true" />
-          </figure>
-
+        <div className="hero__col">
           <h1 id="hero-title" className="hero__title" aria-label="More than wine — Ha Den Grape Liquor">
             <span className="hero__line hero__line--1" aria-hidden="true">
               <span className="pour" style={pourStyle("0.2s", "1.35s")}>
@@ -116,6 +99,23 @@ export default function Hero() {
               </span>
             </span>
           </h1>
+
+          <figure className="hero__frame">
+            <Picture
+              name="hero-vine"
+              widths={[800, 1400, 2000]}
+              sizes="(max-width: 720px) 88vw, (max-width: 1400px) 58vw, 800px"
+              alt="Bunches of Hạ Đen grapes ripening on the vine — red and deep purple clusters among green leaves, lit by warm late-afternoon sun."
+              width={2000}
+              height={1126}
+              loading="eager"
+              fetchPriority="high"
+            />
+            <span className="hero__corner hero__corner--tl" aria-hidden="true" />
+            <span className="hero__corner hero__corner--tr" aria-hidden="true" />
+            <span className="hero__corner hero__corner--bl" aria-hidden="true" />
+            <span className="hero__corner hero__corner--br" aria-hidden="true" />
+          </figure>
         </div>
       </div>
 

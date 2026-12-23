@@ -38,7 +38,7 @@ OUT_VIDEO = ROOT / "public" / "assets" / "video"
 # Crop fractions are relative to the EXIF-upright image.
 SPECS = {
     # --- Hero ---
-    "hero-bottle": ("20261216_201304.jpg", (0.0, 0.0986, 1.0, 0.8493), [760, 1400], 82),
+    "hero-vine": ("20231021_162046.jpg", (0.0, 0.0, 1.0, 1.0), [800, 1400, 2000], 82),
     "hero-grape-left": ("20231021_165121.jpg", (0.0, 0.1286, 1.0, 0.8321), [520, 820], 80),
     "hero-grape-right": ("20231021_165138.jpg", (0.0, 0.2143, 1.0, 0.9179), [520, 820], 80),
     # --- 01 Place ---

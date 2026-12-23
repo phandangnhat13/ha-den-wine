@@ -55,7 +55,7 @@ export const ING_SHORT: Record<IngId, string> = {
   ice: "Ice",
 };
 
-/** Liquid colours layered in the glass as ingredients are added. */
+/** Liquid colors layered in the glass as ingredients are added. */
 export const ING_COLORS: Record<IngId, string> = {
   wine: "#7c3a44",
   bitters: "#3f2418",
@@ -76,12 +76,12 @@ export const ING_HINTS: Record<IngId, string> = {
   egg: "A silky, foamy top might soften the edge of the spirit.",
   lime: "Perhaps this glass would brighten up with a touch of tartness.",
   honey: "Do you think it could use a whisper of gentle sweetness?",
-  brown_sugar: "A deeper, caramelised sweetness might tie the flavours together.",
+  brown_sugar: "A deeper, caramelized sweetness might tie the flavors together.",
   bitters: "A subtle note of bitterness could give this drink more depth.",
   ginger: "Something sparkling with a gentle, spicy kick would lift this glass.",
   soda: "It feels a little heavy — a crisp, bubbly finish might lighten it up.",
   lemongrass: "A fragrant herbal breeze is still missing from the aroma.",
-  cinnamon: "A hint of warm, cosy spice could make this taste more complete.",
+  cinnamon: "A hint of warm, cozy spice could make this taste more complete.",
   fruit: "A fresh burst of orchard or citrus fruit might bring it to life.",
   ice: "It would feel far more refreshing served properly chilled.",
 };
@@ -186,7 +186,7 @@ export const RECIPES: Recipe[] = [
       "250 ml chilled soda water or sparkling apple cider",
     ],
     method:
-      "Combine fruit slices, cinnamon, liquor and citrus juices in a pitcher. Chill for at least 2–3 hours so flavours meld; top with ice and cold soda right before serving.",
+      "Combine fruit slices, cinnamon, liquor and citrus juices in a pitcher. Chill for at least 2–3 hours so flavors meld; top with ice and cold soda right before serving.",
     note: "Ideal for light gatherings, tasting workshops or shared group carafes.",
   },
   {
@@ -194,7 +194,7 @@ export const RECIPES: Recipe[] = [
     tab: "Old Fashioned",
     name: "Smoked Grape Old Fashioned",
     tone: "Rich · Warm · Classic",
-    style: "Deep and contemplative, honouring the warmth of the distilled rice spirit.",
+    style: "Deep and contemplative, honoring the warmth of the distilled rice spirit.",
     hint: "“Deep, velvety and quietly smoky, where dark sweetness meets a firm, classic warmth over slow-melting ice.”",
     required: ["wine", "brown_sugar", "bitters", "cinnamon", "ice"],
     ingredients: [

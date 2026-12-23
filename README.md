@@ -4,7 +4,7 @@ Website Editorial Magazine (frontend-only) kể câu chuyện về **Hạ Đen G
 
 - **Stack:** React 19 + TypeScript + Vite 7, CSS thuần (design tokens + stylesheet theo section). Không backend, không database, không API, không dịch vụ ngoài. Chapter “A moment to play” là game **Say Nho Em Winery** (3 cảnh: Vineyard → Workshop → Cocktail bar) chạy hoàn toàn phía client.
 - **Font:** tự host qua `@fontsource` (Playfair Display variable, Cormorant Garamond, Inter variable) — không gọi Google Fonts lúc chạy.
-- **Toàn bộ nội dung** nằm trong [src/data/content.ts](src/data/content.ts), lấy từ PDF; không thêm số liệu/sự kiện/phát biểu mới.
+- **Nội dung biên tập** nằm trong [src/data/content.ts](src/data/content.ts): thân bài lấy sát nguyên văn từ PDF (chỉ rút gọn/nối câu, thêm dấu tiếng Việt cho tên riêng, chính tả US theo PDF); tiêu đề – nhãn – caption theo Layout mẫu; không thêm số liệu/sự kiện/phát biểu mới.
 
 ---
 
@@ -96,7 +96,7 @@ web1/
 
 | # | Section | Tài nguyên cần có | File nguồn thực tế | File đã dùng trong `public/assets/` | Cách hiển thị |
 |---|---|---|---|---|---|
-| 00 | Hero — khung giữa | Ảnh chai rượu Hạ Đen | `Ảnh/20261216_201304.jpg` (dọc) | `img/hero-bottle-760.webp`, `hero-bottle-1400.webp` | Khung dọc 3:4 giữa trang; wash giấy ivory trên/dưới để chữ đọc rõ, phần giữa lộ nhãn chai + ly; `fetchpriority=high`, eager |
+| 00 | Hero — ảnh chính | Ảnh vườn nho Hạ Đen (nền cho hero) | `Ảnh/20231021_162046.jpg` (ngang, 4000×2252) | `img/hero-vine-800.webp`, `hero-vine-1400.webp`, `hero-vine-2000.webp` | Ảnh ngang 16:9 đặt **dưới tiêu đề**, tách hẳn khỏi chữ (tiêu đề nằm trên nền ivory, không đè lên ảnh); khung có 4 góc ngoặc trắng; `fetchpriority=high`, eager |
 | 00 | Hero — hai bên | Chùm nho Hạ Đen hai bên, cuộn xuống thì mất | `Ảnh/20231021_165121.jpg` (trái), `Ảnh/20231021_165138.jpg` (phải) | `hero-grape-left-520/820.webp`, `hero-grape-right-520/820.webp` | Hai "plate" ảnh có khung giấy, trôi ngược + mờ dần theo scroll (parallax), ẩn < 1180px |
 | 01 | Place (`#place`) | Bản đồ minh họa VN, 3 điểm trồng nho, Phú Thọ nhấn mạnh + nhấp nháy | Không có file → vẽ SVG gốc | inline trong `VietnamMap.tsx` | Nét mảnh kiểu bản đồ biên tập; 3 marker: Phú Thọ (vòng pulse đỏ, ghi chú Lâm Thao Cooperative / 04 ha), Đà Lạt, Ninh Thuận |
 | 01 | Place — ảnh vườn | Ảnh vườn nho, chùm nho (bố cục editorial split) | `Ảnh/20231021_162718.jpg`; `Ảnh/20231021_164122.jpg` | `story-canopy-800/1600.webp`; `story-basket-480/760.webp` | Cặp ảnh dưới bản đồ cột phải (canopy 16:9 + giỏ nho 4:5), caption, reveal clip |
@@ -114,7 +114,7 @@ web1/
 | — | Closing banner | 1 ảnh chốt | `Ảnh/20231021_162050.jpg` | `closing-banner-1400/2400.webp` | Banner ngang 2.87:1, caption |
 | — | Footer | Footer tối giản | — | — | Wordmark + 3 cột Story / Visuals / Publication + Back to top |
 
-**Ảnh trong `Ảnh/` không dùng:** `20231021_162046.jpg`, `20231021_164150.jpg`, `20231021_165618.jpg` (cùng chủ đề chùm nho cận cảnh với các ảnh đã chọn; không cần lặp thêm).
+**Ảnh trong `Ảnh/` không dùng:** `20231021_164150.jpg`, `20231021_165618.jpg` (chùm nho cận cảnh, trùng chủ đề với các ảnh đã chọn) và `20261216_201304.jpg` (ảnh chai tại quán bar — đã có video cùng cảnh và ảnh `20261216_201347.jpg`).
 
 **Quy ước crop ảnh:** tất cả toạ độ crop nằm trong `scripts/build-assets.py` (theo tỷ lệ trên ảnh đã xoay EXIF). Ảnh HEIC được đọc bằng `pillow-heif`, giữ đúng chiều xoay.
 
@@ -135,7 +135,9 @@ web1/
 
 - **Giá nho Hạ Đen tươi:** ghi chú đỏ trong layout ghi "150–200k/kg", còn PDF ghi "about VND 150,000 per kilogram" và đề bài ghi "khoảng 150.000 VNĐ/kg". Website dùng **150.000₫/kg** theo PDF (không tự nới thành 150–200k).
 - **"Three ways to see it."**: tiêu đề giữ theo layout; nội dung 3 cột là **3 thách thức khi lên B2B** theo đúng ghi chú đỏ ("Bố cục này để chèn 3 thách thức khi lên B2B") và mục "Promise, caveats, and the road to B2B" của PDF (Product role & colour / Bar-ready packaging / Production consistency), không phải 3 card thương mại.
-- **Vòng mùa vụ 2026**: tháng cụ thể của vụ hè / vụ đông trên biểu đồ là **minh họa** (PDF chỉ nêu: thường 2 vụ/năm; 2026 chỉ 1 vụ kết thúc giữa cuối 6 – đầu 7; ghi chú đỏ nói vụ hè nhiều hơn vụ đông). Biểu đồ có ghi chú rõ điều này qua legend "Typical year / 2026".
+- **Vòng mùa vụ**: chữ trên biểu đồ lấy theo PDF ("The vineyard normally yields two harvests a year." / "In 2026, it brought just one, ending between late June and early July."); vị trí các cung tháng chỉ là minh họa và có ghi chú "Arc positions are illustrative." ngay dưới legend.
+- **Nhãn bản đồ**: chỉ giữ các địa danh có trong PDF (Phú Thọ – Lâm Thao Cooperative – four hectares of Hạ Đen grapes; Đà Lạt; Ninh Thuận) và ghi chú "Illustrative — not to scale".
+- **Chính tả**: dùng chính tả US (flavor, color, labeling, specialized, liters, high-proof) để khớp nguyên văn PDF.
 - **Tỷ lệ cocktail:** không đưa ra tỷ lệ nào; ghi rõ "Improvised on the spot; no fixed ratio is given."
 - **Video gốc** là HEVC (Main), có rotation −90° và audio AAC. Đã transcode sang H.264 yuv420p + faststart và **bỏ audio** để đảm bảo phát trên mọi trình duyệt và không bao giờ tự phát âm thanh.
 - **Game “A moment to play”:** giữ nguyên cơ chế, trình tự và nội dung 5 công thức của script gốc, nhưng (a) viết lại thành component React + TypeScript có state machine, timer được dọn đúng khi pause/reset/unmount, modal portal ra `<body>` để không bị thanh đọc che; (b) thay toàn bộ emoji bằng SVG vẽ nét cùng palette site (kem – hổ phách – mận – burgundy – xanh két), nền 3 cảnh vẽ SVG theo tinh thần “vườn lúc chạng vạng – xưởng đèn vàng – quầy bar tối”; (c) đổi cách gọi “grape wine” → “Hạ Đen grape liquor” cho khớp luận điểm của bài (“It looks like wine, but it isn’t”); (d) tốc độ kim nhiệt giảm từ 2.8%/20 ms xuống 1.35%/20 ms để vùng xanh 30–35°C thao tác được thoải mái; (e) thêm đường thao tác bằng **chạm chọn + chạm đích** và bàn phím (Enter/Space) song song với kéo-thả; (f) công thức trong game ghi rõ là hư cấu của game, không phải tỷ lệ đo được từ buổi thử bar. Ngoài layout gốc, game được bọc trong khung tối cùng tiêu đề section “A moment to play.”

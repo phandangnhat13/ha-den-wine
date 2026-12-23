@@ -236,6 +236,7 @@ export default function CraftSection() {
                   {harvest.y2026}
                 </li>
               </ul>
+              <p className="harvest-illustrative">{harvest.illustrative}</p>
             </div>
             <p className="vpanel__note">{harvest.note}</p>
           </article>

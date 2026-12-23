@@ -178,16 +178,6 @@
   color: var(--text-soft);
 }
 
-.story__map-note {
-  font-size: 13px;
-  line-height: 1.65;
-  color: var(--text-soft);
-  max-width: 34em;
-  margin: 12px auto 0;
-  padding-top: 12px;
-  border-top: 1px solid rgba(32, 37, 34, 0.18);
-}
-
 .story__photos {
   display: grid;
   grid-template-columns: 1.9fr 1fr;
@@ -250,10 +240,6 @@
     max-width: 620px;
   }
 
-  .story__map-note {
-    margin-inline: 0;
-    max-width: 40em;
-  }
 }
 
 @media (max-width: 520px) {

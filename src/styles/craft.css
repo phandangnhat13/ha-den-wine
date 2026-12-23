@@ -227,6 +227,14 @@
   align-items: flex-start;
 }
 
+.harvest-illustrative {
+  width: 100%;
+  font-size: 10.5px;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+  margin-top: 2px;
+}
+
 .harvest-legend__swatches {
   flex: 0 0 auto;
   display: inline-flex;
