@@ -105,7 +105,7 @@ export default function Hero() {
               name="hero-vine"
               widths={[800, 1400, 2000]}
               sizes="(max-width: 720px) 88vw, (max-width: 1400px) 58vw, 800px"
-              alt="Bunches of Hạ Đen grapes ripening on the vine — red and deep purple clusters among green leaves, lit by warm late-afternoon sun."
+              alt="Bunches of Ha Den grapes ripening on the vine — red and deep purple clusters among green leaves, lit by warm late-afternoon sun."
               width={2000}
               height={1126}
               loading="eager"

@@ -63,7 +63,7 @@ function BarFilm() {
           poster={imgSrc(behind.videoPoster, [540, 1080])}
           width={1080}
           height={1920}
-          aria-label="Short looping film of the Lâm Thao bottle, a shot glass of amber spirit and a coral-red highball cocktail on the bar at Bar Station, Hanoi."
+          aria-label="Short looping film of the Lam Thao bottle, a shot glass of amber spirit and a coral-red highball cocktail on the bar at Bar Station, Hanoi."
           onPlay={() => setPlaying(true)}
           onPause={() => setPlaying(false)}
         >

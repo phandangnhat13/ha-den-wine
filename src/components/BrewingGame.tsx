@@ -360,7 +360,7 @@ export default function BrewingGame() {
             setPopup({
               art: <SpiritArt size={72} />,
               title: "Pure rice spirit!",
-              desc: "The copper still distilled your fermented rice mash into a crisp, clear rice spirit — ready to steep with your sorted Hạ Đen grapes.",
+              desc: "The copper still distilled your fermented rice mash into a crisp, clear rice spirit — ready to steep with your sorted Ha Den grapes.",
               btn: "Take the rice spirit",
               onClose: () => goStep("pour_spirit"),
             });
@@ -514,7 +514,7 @@ export default function BrewingGame() {
     if (pausedRef.current || stepRef.current !== "ready_jar") return;
     setPopup({
       art: <WineBottleArt size={76} />,
-      title: "Lâm Thao Hạ Đen grape liquor!",
+      title: "Lam Thao Ha Den grape liquor!",
       desc: "Well done — the full craft process is complete. Your finished grape liquor is now unlocked for the cocktail bar.",
       btn: "Enter the cocktail bar →",
       onClose: () => {
@@ -591,7 +591,7 @@ export default function BrewingGame() {
       setPopup({
         art: <QuestionArt />,
         title: "A non-alcoholic mix",
-        desc: "You forgot the star of the bar — Lâm Thao Hạ Đen grape liquor. Try dragging the bottle into the glass.",
+        desc: "You forgot the star of the bar — Lam Thao Ha Den grape liquor. Try dragging the bottle into the glass.",
         btn: "Try again",
         onClose: resetBar,
       });
@@ -921,7 +921,7 @@ export default function BrewingGame() {
             <VineyardBg />
             <div className="hg-trellis">
               {["0", "1", "2"].map((gid, i) => {
-                const info: DragInfo = { kind: "grape", id: gid, name: "Hạ Đen grape cluster" };
+                const info: DragInfo = { kind: "grape", id: gid, name: "Ha Den grape cluster" };
                 return (
                   <div
                     key={gid}

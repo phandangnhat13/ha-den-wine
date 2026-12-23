@@ -170,7 +170,7 @@ export default function TopBar() {
             ))}
           </ol>
           <p className="index__foot">
-            Northern Vietnam — Issue 01 · Hạ Đen Grape Liquor, Lâm Thao Cooperative, Phú Thọ
+            Northern Vietnam — Issue 01 · Ha Den Grape Liquor, Lam Thao Cooperative, Phu Tho
           </p>
         </div>
       </div>

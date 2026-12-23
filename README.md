@@ -4,7 +4,7 @@ Website Editorial Magazine (frontend-only) kể câu chuyện về **Hạ Đen G
 
 - **Stack:** React 19 + TypeScript + Vite 7, CSS thuần (design tokens + stylesheet theo section). Không backend, không database, không API, không dịch vụ ngoài. Chapter “A moment to play” là game **Say Nho Em Winery** (3 cảnh: Vineyard → Workshop → Cocktail bar) chạy hoàn toàn phía client.
 - **Font:** tự host qua `@fontsource` (Playfair Display variable, Cormorant Garamond, Inter variable) — không gọi Google Fonts lúc chạy.
-- **Nội dung biên tập** nằm trong [src/data/content.ts](src/data/content.ts): thân bài lấy sát nguyên văn từ PDF (chỉ rút gọn/nối câu, thêm dấu tiếng Việt cho tên riêng, chính tả US theo PDF); tiêu đề – nhãn – caption theo Layout mẫu; không thêm số liệu/sự kiện/phát biểu mới.
+- **Nội dung biên tập** nằm trong [src/data/content.ts](src/data/content.ts): thân bài lấy sát nguyên văn từ PDF (chỉ rút gọn/nối câu, chính tả US theo PDF); tên riêng viết không dấu đúng như PDF/layout (Ha Den, Lam Thao, Phu Tho, Da Lat, Ninh Thuan, Viet Nam, ru ngam); tiêu đề – nhãn – caption theo Layout mẫu; không thêm số liệu/sự kiện/phát biểu mới.
 
 ---
 
@@ -137,7 +137,7 @@ web1/
 - **"Three ways to see it."**: tiêu đề giữ theo layout; nội dung 3 cột là **3 thách thức khi lên B2B** theo đúng ghi chú đỏ ("Bố cục này để chèn 3 thách thức khi lên B2B") và mục "Promise, caveats, and the road to B2B" của PDF (Product role & colour / Bar-ready packaging / Production consistency), không phải 3 card thương mại.
 - **Vòng mùa vụ**: chữ trên biểu đồ lấy theo PDF ("The vineyard normally yields two harvests a year." / "In 2026, it brought just one, ending between late June and early July."); vị trí các cung tháng chỉ là minh họa và có ghi chú "Arc positions are illustrative." ngay dưới legend.
 - **Nhãn bản đồ**: chỉ giữ các địa danh có trong PDF (Phú Thọ – Lâm Thao Cooperative – four hectares of Hạ Đen grapes; Đà Lạt; Ninh Thuận) và ghi chú "Illustrative — not to scale".
-- **Chính tả**: dùng chính tả US (flavor, color, labeling, specialized, liters, high-proof) để khớp nguyên văn PDF.
+- **Chính tả**: dùng chính tả US (flavor, color, labeling, specialized, liters, high-proof) để khớp nguyên văn PDF. Toàn bộ tên riêng và từ tiếng Việt trên web viết **không dấu** theo bản PDF/layout: `Ha Den`, `Lam Thao`, `Phu Tho`, `Da Lat`, `Ninh Thuan`, `Viet Nam`, `ru ngam` (kể cả tiêu đề, bản đồ, alt text và game).
 - **Tỷ lệ cocktail:** không đưa ra tỷ lệ nào; ghi rõ "Improvised on the spot; no fixed ratio is given."
 - **Video gốc** là HEVC (Main), có rotation −90° và audio AAC. Đã transcode sang H.264 yuv420p + faststart và **bỏ audio** để đảm bảo phát trên mọi trình duyệt và không bao giờ tự phát âm thanh.
 - **Game “A moment to play”:** giữ nguyên cơ chế, trình tự và nội dung 5 công thức của script gốc, nhưng (a) viết lại thành component React + TypeScript có state machine, timer được dọn đúng khi pause/reset/unmount, modal portal ra `<body>` để không bị thanh đọc che; (b) thay toàn bộ emoji bằng SVG vẽ nét cùng palette site (kem – hổ phách – mận – burgundy – xanh két), nền 3 cảnh vẽ SVG theo tinh thần “vườn lúc chạng vạng – xưởng đèn vàng – quầy bar tối”; (c) đổi cách gọi “grape wine” → “Hạ Đen grape liquor” cho khớp luận điểm của bài (“It looks like wine, but it isn’t”); (d) tốc độ kim nhiệt giảm từ 2.8%/20 ms xuống 1.35%/20 ms để vùng xanh 30–35°C thao tác được thoải mái; (e) thêm đường thao tác bằng **chạm chọn + chạm đích** và bàn phím (Enter/Space) song song với kéo-thả; (f) công thức trong game ghi rõ là hư cấu của game, không phải tỷ lệ đo được từ buổi thử bar. Ngoài layout gốc, game được bọc trong khung tối cùng tiêu đề section “A moment to play.”
@@ -164,7 +164,7 @@ Chạy `npm run qa:test` trên **bản build production** (`http://localhost:417
 | Index overlay (mobile) | ✅ mở 8 mục, khoá scroll, Esc đóng, click mục cuộn đúng chương + trả scroll/focus |
 | Back to top | ✅ nút nổi + nút trong footer |
 | Reduced motion | ✅ tắt mọi animation/parallax/autoplay; mọi nội dung reveal hiển thị ngay |
-| Font tiếng Việt | ✅ Playfair Display / Cormorant Garamond / Inter hiển thị đủ dấu (Hạ Đen, Phú Thọ, rượu ngâm, Lâm Thao) |
+| Font | ✅ Playfair Display / Cormorant Garamond / Inter (tự host) tải đúng; nội dung web dùng tên riêng không dấu theo PDF/layout |
 | Ảnh | ✅ tất cả `alt` có nghĩa; ảnh trang trí (plate nho) `alt=""` + `aria-hidden`; `width/height` chống layout shift; ảnh dưới màn hình `loading="lazy"`; ảnh trong khối clip-reveal tải `eager` để không bị "kẹt" lazy-load khi clip đóng |
 | Tương phản | Chỉnh `--muted` → `#69675e` để chữ nhãn nhỏ trên nền ivory đạt ~4.8:1 |
 

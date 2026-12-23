@@ -4,7 +4,7 @@
  *
  * Adapted from the standalone HTML game supplied by the editorial team:
  * same three scenes, same steps, same five recipes and tasting notes.
- * Wording was aligned with the feature (Hạ Đen grape liquor, 25% ABV) and the
+ * Wording was aligned with the feature (Ha Den grape liquor, 25% ABV) and the
  * emoji-heavy presentation was replaced by the site's SVG art.
  *
  * Everything here is game fiction — it is not reporting from the bar trial.
@@ -25,7 +25,7 @@ export type IngId =
   | "ice";
 
 export const ING_NAMES: Record<IngId, string> = {
-  wine: "Lâm Thao Hạ Đen Grape Liquor",
+  wine: "Lam Thao Ha Den Grape Liquor",
   bitters: "Bitters",
   egg: "Egg White",
   ginger: "Ginger Beer",
@@ -41,7 +41,7 @@ export const ING_NAMES: Record<IngId, string> = {
 
 /** Short labels shown on the bar-shelf tooltips and in the recipe slots. */
 export const ING_SHORT: Record<IngId, string> = {
-  wine: "Hạ Đen liquor",
+  wine: "Ha Den liquor",
   bitters: "Bitters",
   egg: "Egg white",
   ginger: "Ginger beer",
@@ -72,7 +72,7 @@ export const ING_COLORS: Record<IngId, string> = {
 };
 
 export const ING_HINTS: Record<IngId, string> = {
-  wine: "It seems to be missing its very heart — the local Hạ Đen grape liquor.",
+  wine: "It seems to be missing its very heart — the local Ha Den grape liquor.",
   egg: "A silky, foamy top might soften the edge of the spirit.",
   lime: "Perhaps this glass would brighten up with a touch of tartness.",
   honey: "Do you think it could use a whisper of gentle sweetness?",
@@ -118,13 +118,13 @@ export const RECIPES: Recipe[] = [
   {
     id: "crimson_sour",
     tab: "Crimson Sour",
-    name: "Lâm Thao Crimson Sour",
+    name: "Lam Thao Crimson Sour",
     tone: "Tart · Sweet · Subtle bitter",
-    style: "Softens the distilled spirit edge while lifting the Hạ Đen grape aroma.",
+    style: "Softens the distilled spirit edge while lifting the Ha Den grape aroma.",
     hint: "“Lightly tart, gently sweet, with a lingering hint of bitterness that softens the warmth. Some like it silky on top.”",
     required: ["wine", "lime", "honey", "bitters"],
     ingredients: [
-      "45 ml Lâm Thao Hạ Đen grape liquor (25% ABV)",
+      "45 ml Lam Thao Ha Den grape liquor (25% ABV)",
       "20 ml fresh lemon juice (or calamansi for a local twist)",
       "15 ml simple syrup (or diluted honey syrup)",
       "15 ml egg white (optional, for silky foam)",
@@ -143,25 +143,25 @@ export const RECIPES: Recipe[] = [
     hint: "“Bright, crisp and sparkling with a gentle spicy warmth that dances on the tongue — best enjoyed ice-cold.”",
     required: ["wine", "lime", "ginger", "ice"],
     ingredients: [
-      "45 ml Lâm Thao Hạ Đen grape liquor",
+      "45 ml Lam Thao Ha Den grape liquor",
       "15 ml fresh lime juice",
       "90–100 ml chilled ginger beer",
       "Full glass of ice cubes",
     ],
     method:
       "Pour liquor and lime juice into a tall glass or copper mug filled with ice. Top gently with ginger beer, give 1–2 soft stirs, and garnish with a ginger slice and mint sprig.",
-    note: "Approachable and refreshing for weekend evenings or guests trying craft Hạ Đen liquor for the first time.",
+    note: "Approachable and refreshing for weekend evenings or guests trying craft Ha Den liquor for the first time.",
   },
   {
     id: "garden_highball",
     tab: "Garden Highball",
-    name: "Phú Thọ Garden Highball",
+    name: "Phu Tho Garden Highball",
     tone: "Light · Herbal · Refreshing",
     style: "A delicate, aromatic highball celebrating northern tropical botanicals.",
     hint: "“Airy, refreshing and delicately herbal, like a breezy evening stroll through a tropical garden.”",
     required: ["wine", "lemongrass", "lime", "soda"],
     ingredients: [
-      "40 ml Lâm Thao Hạ Đen grape liquor",
+      "40 ml Lam Thao Ha Den grape liquor",
       "15 ml lemongrass–pandan syrup (1:1 ratio)",
       "10 ml fresh calamansi juice",
       "100 ml chilled unsweetened soda water",
@@ -172,16 +172,16 @@ export const RECIPES: Recipe[] = [
   },
   {
     id: "sangria",
-    tab: "Sangria Việt",
-    name: "Hạ Đen Sangria Việt",
+    tab: "Sangria Viet",
+    name: "Ha Den Sangria Viet",
     tone: "Fruity · Softly spiced · Easy",
     style: "A lighter, welcoming take on European red fruit sangria.",
     hint: "“Juicy, approachable and softly spiced — made for chilling slowly and sharing around the table.”",
     required: ["wine", "fruit", "cinnamon", "soda"],
     ingredients: [
-      "150 ml Lâm Thao Hạ Đen grape liquor (pitcher, ~4–5 pours)",
+      "150 ml Lam Thao Ha Den grape liquor (pitcher, ~4–5 pours)",
       "50 ml fresh orange juice & 30 ml lemon juice",
-      "1/2 red apple, 1/2 orange, halved fresh Hạ Đen grapes",
+      "1/2 red apple, 1/2 orange, halved fresh Ha Den grapes",
       "1 small cinnamon stick",
       "250 ml chilled soda water or sparkling apple cider",
     ],
@@ -198,7 +198,7 @@ export const RECIPES: Recipe[] = [
     hint: "“Deep, velvety and quietly smoky, where dark sweetness meets a firm, classic warmth over slow-melting ice.”",
     required: ["wine", "brown_sugar", "bitters", "cinnamon", "ice"],
     ingredients: [
-      "50 ml Lâm Thao Hạ Đen grape liquor",
+      "50 ml Lam Thao Ha Den grape liquor",
       "5 ml dark brown sugar syrup",
       "2 dashes chocolate or aromatic bitters",
       "1 large rock ice cube",
@@ -229,7 +229,7 @@ export type GameStep =
   | "bar";
 
 export const STEP_HINTS: Record<GameStep, string> = {
-  harvest: "Drag all three Hạ Đen grape clusters from the trellis into the basket — or tap a cluster, then tap the basket.",
+  harvest: "Drag all three Ha Den grape clusters from the trellis into the basket — or tap a cluster, then tap the basket.",
   move_basket: "The basket is full. Drag it to the Workshop Door on the right.",
   ws_sort_grapes: "Sort the fruit before steeping: discard 3 bruised grapes and remove 2 stems.",
   ws_drop_grapes: "Drag the sorted grape basket into the Aging Drum on the right.",

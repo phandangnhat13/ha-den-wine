@@ -11,7 +11,7 @@ function PriceChart() {
     <div
       className="chart"
       role="img"
-      aria-label="Bar chart of grape prices per kilogram in Vietnamese đồng. Hạ Đen fresh fruit: 150,000. Hạ Đen third-grade fruit for liquor: 60,000 to 70,000. Ninh Thuận and Đà Lạt processing grapes: 20,000 to 30,000."
+      aria-label="Bar chart of grape prices per kilogram in Vietnamese dong. Ha Den fresh fruit: 150,000. Ha Den third-grade fruit for liquor: 60,000 to 70,000. Ninh Thuan and Da Lat processing grapes: 20,000 to 30,000."
     >
       <div className="chart__plot" aria-hidden="true">
         {chart.bars.map((b, i) => {

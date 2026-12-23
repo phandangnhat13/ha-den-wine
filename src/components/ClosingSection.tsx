@@ -66,7 +66,7 @@ export default function ClosingSection() {
           </div>
           <div className="footer__bottom">
             <span>Northern Vietnam — Issue 01</span>
-            <span>Ha Den Grape Liquor · Lâm Thao Cooperative, Phú Thọ</span>
+            <span>Ha Den Grape Liquor · Lam Thao Cooperative, Phu Tho</span>
             <button type="button" className="footer__top-btn" onClick={() => scrollToId("top")}>
               {FOOTER.backToTop} <span aria-hidden="true">↑</span>
             </button>
