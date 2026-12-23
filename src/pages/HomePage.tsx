@@ -9,6 +9,7 @@ import ArticleCard from "../components/ArticleCard";
 import CategoryHighlights from "../components/CategoryHighlights";
 import NewsletterSection from "../components/NewsletterSection";
 import Picture from "../components/Picture";
+import HomeAdBanner from "../components/HomeAdBanner";
 
 const PICK_SLUGS = ["the-art-of-the-grape-harvest", "inside-the-wine-cellar", "learning-to-taste-wine"];
 
@@ -22,6 +23,9 @@ export default function HomePage() {
 
   return (
     <main id="main" className="home">
+      {/* ————————————————— Advertisement banner ————————————————— */}
+      <HomeAdBanner />
+
       {/* ————————————————— Hero / featured story ————————————————— */}
       <section className="home-hero" aria-labelledby="home-hero-title">
         <div className="wrap">

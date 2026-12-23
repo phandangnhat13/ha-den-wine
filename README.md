@@ -29,7 +29,7 @@ npm run preview    # → http://localhost:4173
 **QA scripts** (Playwright driving installed Microsoft Edge)
 
 ```bash
-npm run qa:test    # 115 checks: feature page, game playthrough, magazine pages, photos/credits, mobile, overflow sweep, reduced motion
+npm run qa:test    # 116 checks: feature page, game playthrough, magazine pages, photos/credits, mobile, overflow sweep, reduced motion
 npm run qa:game    # plays the whole game and screenshots each scene (feature route)
 npm run qa:mag     # screenshots every magazine route (W/H/TAG/ONLY env vars supported)
 npm run qa:shots   # screenshots the feature page
@@ -58,6 +58,7 @@ Navigation (consistent on every page, from `SiteHeader`): **Home · More Than Wi
 ## 3. Publication structure (homepage)
 
 1. **Header** — thin issue strip (sample publication · Vol. 01 — Issue 02 · Hanoi · Vietnam), wordmark “Vine & Paper”, nav, search button, mobile menu.
+1b. **Advertisement banner** — a wide centred promo banner directly below the header (in the spirit of the reference newspaper’s top ad strip): the supplied promo graphic `qc.webp` (730×411, Shopee 12.12 sale poster → `home-ad-qc-730.webp`) shown as-is, with a small “Advertisement” label and a gentle hover effect (soft zoom, slight lift, slow light sweep). Display only — it is not a link.
 2. **Hero / featured story** — “More than wine: Ha Den Grape Liquor” with hero-vine photo, category, date, read time, excerpt, “Read the feature”.
 3. **Latest stories** — newspaper grid: one lead card (2×2) + four standard cards; image, category, headline, excerpt, date, read time.
 4. **Editor's picks** — large special-feature card (Ha Den, bar photo) + numbered list of three picks.
@@ -96,6 +97,7 @@ Every sample story has a headline, standfirst, excerpt, 3+ sections, 5+ paragrap
 - `public/images/articles/` — the 20 local article photographs (real photos, credited); `docs/image-sources.md`, `docs/editorial-references.md` — attribution and editorial documentation.
 - `scripts/qa-mag-shots.mjs` — screenshots of all magazine routes (now wine articles).
 - `src/components/SiteHeader.tsx` — sticky publication header, desktop nav, search overlay (portaled to `<body>`), mobile menu.
+- `src/components/HomeAdBanner.tsx` — homepage advertisement banner showing the supplied `qc.webp` (`public/assets/img/home-ad-qc-730.webp`, source copy in `Ảnh/qc.webp`).
 - `src/components/SiteFooter.tsx`, `NewsletterSection.tsx`, `ArticleCard.tsx` (+ `ArticleThumb`), `CategoryHighlights.tsx`.
 - `src/hooks/usePageMeta.ts` — per-route title + meta description.
 - `src/pages/HomePage.tsx`, `CategoriesPage.tsx`, `AboutPage.tsx`, `ArticlePage.tsx`, `FeaturePage.tsx`, `NotFoundPage.tsx`.
