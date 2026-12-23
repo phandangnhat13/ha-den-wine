@@ -1,12 +1,12 @@
-# Vine & Paper – Hạ Đen Wine
+# Brewspaper – Hạ Đen Wine
 
-**Vine & Paper** is a digital editorial magazine dedicated to wine culture, craftsmanship, and storytelling. The website presents the story of **Hạ Đen Grape Liquor** through an immersive editorial experience, combining magazine-style layouts, visual storytelling, and interactive content.
+**Brewspaper** is a digital editorial magazine dedicated to wine culture, craftsmanship, and storytelling. The website presents the story of **Hạ Đen Grape Liquor** through an immersive editorial experience, combining magazine-style layouts, visual storytelling, and interactive content.
 
 🌐 **Live Demo:** https://ha-den-wine.vercel.app/
 
 ## About the Project
 
-Vine & Paper is an online wine magazine where visitors can explore wine-related stories, discover editorial content, and learn about the craftsmanship behind Hạ Đen Grape Liquor.
+Brewspaper is an online wine magazine where visitors can explore wine-related stories, discover editorial content, and learn about the craftsmanship behind Hạ Đen Grape Liquor.
 
 Inspired by digital newspapers and lifestyle magazines, the website combines typography, imagery, editorial layouts, and interactive elements to create a distinctive reading experience.
 

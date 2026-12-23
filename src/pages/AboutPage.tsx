@@ -5,12 +5,13 @@ import { SITE } from "../data/site";
 import { CATEGORIES } from "../data/categories";
 import { ALL_ARTICLES } from "../data/articles";
 import type { CSSVars } from "../lib/css";
+import Picture from "../components/Picture";
 
 export default function AboutPage() {
   useReveal();
   usePageMeta(
     `About Us — ${SITE.name}`,
-    "Vine & Paper is an independent digital editorial journal — and a frontend demonstration. Read about our mission, sections, values and sample team.",
+    "Brewspaper is an independent digital editorial journal — and a frontend demonstration. Read about our mission, sections, values and sample team.",
   );
 
   return (
@@ -148,11 +149,18 @@ export default function AboutPage() {
           <ul className="about-team">
             {SITE.team.map((m, i) => (
               <li key={m.name} className="team-card" data-reveal style={{ "--d": `${i * 0.05}s` } as CSSVars}>
-                <span className="team-card__mark" aria-hidden="true">
-                  {m.initials}
+                <span className="team-card__photo">
+                  <Picture
+                    name={m.photo}
+                    widths={[...m.widths]}
+                    sizes="(max-width: 700px) 46vw, (max-width: 960px) 24vw, 290px"
+                    alt={`Portrait of ${m.name}`}
+                    width={900}
+                    height={1125}
+                    loading="lazy"
+                  />
                 </span>
                 <strong>{m.name}</strong>
-                <span>{m.role}</span>
               </li>
             ))}
           </ul>

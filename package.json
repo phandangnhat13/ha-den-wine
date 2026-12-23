@@ -1,8 +1,8 @@
 {
-  "name": "vine-and-paper",
+  "name": "brewspaper",
   "private": true,
   "version": "1.0.0",
-  "description": "Vine & Paper — a digital editorial magazine (homepage, categories, article pages, about) featuring the Ha Den Grape Liquor long-form story and its brewing game.",
+  "description": "Brewspaper — a digital editorial magazine (homepage, categories, article pages, about) featuring the Ha Den Grape Liquor long-form story and its brewing game.",
   "type": "module",
   "scripts": {
     "dev": "vite",

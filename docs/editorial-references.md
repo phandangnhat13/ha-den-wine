@@ -1,6 +1,6 @@
 # Editorial notes & references
 
-Vine & Paper is a **frontend demonstration** of a wine-focused digital editorial publication.
+Brewspaper is a **frontend demonstration** of a wine-focused digital editorial publication.
 
 ## What is reporting and what is sample content
 
@@ -19,8 +19,8 @@ Vine & Paper is a **frontend demonstration** of a wine-focused digital editorial
 
 They are general editorial discussion written in the publication's voice. They **do not contain
 interviews, quotes from real people, statistics, survey results or invented historical claims**.
-Pull quotes are editorial lines written for the article, not attributed quotations. Byline names are
-fictional sample staff (see the About page note). Each article page carries an "Editorial sample" label
+Pull quotes are editorial lines written for the article, not attributed quotations. Bylines use the names of
+the project's editorial team (Lương Khánh Ngọc, Nguyễn Ngọc Quyên, Nguyễn Thu Linh, Vũ Quỳnh Chi — see the About Us page). Each article page carries an "Editorial sample" label
 and a closing note saying the same.
 
 All wine-related factual statements in the sample articles are general, widely established points

@@ -1,5 +1,5 @@
 /**
- * Editorial content for Vine & Paper — a wine-focused publication.
+ * Editorial content for Brewspaper — a wine-focused publication.
  *
  * - FEATURE is the existing, reporting-based Ha Den story ("More than wine").
  *   Its full long-form experience lives in the feature page components; this
@@ -57,10 +57,11 @@ export type Article = {
   sources?: Source[];
 };
 
-const MAI: Author = { name: "Mai Nguyen", role: "Editor-in-Chief", initials: "MN" };
-const LINH: Author = { name: "Linh Tran", role: "Features Editor", initials: "LT" };
-const DUC: Author = { name: "Duc Pham", role: "Visuals & Design", initials: "DP" };
-const AN: Author = { name: "An Le", role: "Wine & Culture Correspondent", initials: "AL" };
+/* Editorial team (see About Us). Internal keys keep the original assignment. */
+const MAI: Author = { name: "Nguyễn Thu Linh", role: "Editorial team", initials: "NTL" };
+const LINH: Author = { name: "Vũ Quỳnh Chi", role: "Editorial team", initials: "VQC" };
+const DUC: Author = { name: "Nguyễn Ngọc Quyên", role: "Editorial team", initials: "NNQ" };
+const AN: Author = { name: "Lương Khánh Ngọc", role: "Editorial team", initials: "LKN" };
 
 /* ———————————————————————— The featured Ha Den story ———————————————————————— */
 
@@ -71,7 +72,7 @@ export const FEATURE: Article = {
   excerpt:
     "Four hectares of Ha Den grapes in Phu Tho, a 25% ABV grape liquor, and a Hanoi bar test that asks whether the bottle should stop trying to be wine.",
   category: "drinks-mixology",
-  author: { name: "Vine & Paper Editorial Desk", role: "Reporting & editorial desk", initials: "V&P" },
+  author: { name: "Brewspaper Editorial Desk", role: "Reporting & editorial desk", initials: "BP" },
   date: "2026-12-18",
   tags: ["Ha Den", "Lam Thao Cooperative", "Phu Tho", "grape liquor", "craft", "Hanoi"],
   readMins: 16,

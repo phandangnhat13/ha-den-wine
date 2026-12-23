@@ -1,16 +1,16 @@
 # Detailed project notes
 
-> Working notes for Vine & Paper (features, routes, QA results, asset mapping, image credits).
+> Working notes for Brewspaper (features, routes, QA results, asset mapping, image credits).
 > The short public README is in the repository root.
 
 
-**Vine & Paper** is an independent, **wine-focused** digital editorial journal (frontend demonstration) built around one reporting-based cover feature — **“More than wine — Ha Den Grape Liquor”** (Lam Thao Cooperative, Phu Tho) — and a full magazine around it: homepage, 7 wine sections, 8 additional complete sample articles with **real licensed photographs**, article detail pages, a Categories page with working filters and search, an About Us page, a mock newsletter form and the preserved interactive game **“Say Nho Em Winery”**.
+**Brewspaper** is an independent, **wine-focused** digital editorial journal (frontend demonstration) built around one reporting-based cover feature — **“More than wine — Ha Den Grape Liquor”** (Lam Thao Cooperative, Phu Tho) — and a full magazine around it: homepage, 7 wine sections, 8 additional complete sample articles with **real licensed photographs**, article detail pages, a Categories page with working filters and search, an About Us page, a mock newsletter form and the preserved interactive game **“Say Nho Em Winery”**.
 
 - **Stack:** React 19 + TypeScript + Vite 7, pure CSS (design tokens + stylesheets per area), `react-router-dom` (HashRouter). No backend, no database, no API, no CMS, no auth, no external services.
 - **Fonts:** self-hosted via `@fontsource` (Playfair Display variable, Cormorant Garamond, Inter variable).
 - **Routing:** hash routes (`/#/…`). Every route works when opened or refreshed directly on any static host (GitHub Pages, Netlify, Vercel, `vite preview`) without server rewrite rules and regardless of the deploy sub-path (`base: "./"`).
 - **Identity:** warm paper (ivory/beige), ink, restrained burgundy/plum accents, muted olive; Playfair Display for headlines, Cormorant Garamond italic for standfirsts/pull quotes, Inter for body/navigation.
-- **Honesty labels:** the Ha Den feature is reporting-based content from the supplied PDF. Every other story is **sample editorial writing created for this demonstration** (`sample: true`, “Editorial sample” pill on the article page and a closing note) — general editorial discussion, no invented interviews, quotes, statistics or sources. Team names are fictional sample staff; contact details and social links are marked as placeholders.
+- **Honesty labels:** the Ha Den feature is reporting-based content from the supplied PDF. Every other story is **sample editorial writing created for this demonstration** (`sample: true`, “Editorial sample” pill on the article page and a closing note) — general editorial discussion, no invented interviews, quotes, statistics or sources. The About Us team page shows the project's four editorial team members (Lương Khánh Ngọc, Nguyễn Ngọc Quyên, Nguyễn Thu Linh, Vũ Quỳnh Chi) with their portraits; social links remain placeholders.
 - **Photography:** every secondary article uses **real photographs** (not AI-generated, no AI illustrations), stored locally in `public/images/articles/`, credited under each image. Sources, creators, licences and required attribution are recorded in [`docs/image-sources.md`](docs/image-sources.md); editorial notes and references are in [`docs/editorial-references.md`](docs/editorial-references.md).
 - **Contact (as supplied):** `class6group8term127@gmail.com` · 144 Đ. Xuân Thủy, Cầu Giấy, Hà Nội (shown in footer and About Us; social links remain placeholders).
 
@@ -62,7 +62,7 @@ Navigation (consistent on every page, from `SiteHeader`): **Home · More Than Wi
 
 ## 3. Publication structure (homepage)
 
-1. **Header** — thin issue strip (sample publication · Vol. 01 — Issue 02 · Hanoi · Vietnam), wordmark “Vine & Paper”, nav, search button, mobile menu.
+1. **Header** — thin issue strip (sample publication · Vol. 01 — Issue 02 · Hanoi · Vietnam), wordmark “Brewspaper”, nav, search button, mobile menu.
 1b. **Advertisement banner** — a wide centred promo banner directly below the header (in the spirit of the reference newspaper’s top ad strip): the supplied promo graphic `qc.jpg` (728×407, Shopee 12.12 sale poster → `home-ad-qc-728.webp`) shown as-is, with a small “Advertisement” label and a gentle hover effect (soft zoom, slight lift, slow light sweep). Display only — it is not a link.
 2. **Hero / featured story** — “More than wine: Ha Den Grape Liquor” with hero-vine photo, category, date, read time, excerpt, “Read the feature”.
 3. **Latest stories** — newspaper grid: one lead card (2×2) + four standard cards; image, category, headline, excerpt, date, read time.
@@ -87,7 +87,7 @@ Other pages: **Categories** (search field, 8 filter chips with counts — All + 
 | 6 | From Grape to Glass | Winemaking | 2026-12-07 | Duc Pham | 4 |
 | 7 | Beyond the Wine Glass | Drinks & Mixology | 2026-12-04 | Mai Nguyen | 2 |
 | 8 | The Future of Sustainable Winemaking | Industry & Sustainability | 2026-11-29 | Linh Tran | 3 |
-| ★ | **More than wine — Ha Den Grape Liquor** *(feature)* | Drinks & Mixology | 2026-12-18 | Vine & Paper Editorial Desk | archive photos/video |
+| ★ | **More than wine — Ha Den Grape Liquor** *(feature)* | Drinks & Mixology | 2026-12-18 | Brewspaper Editorial Desk | archive photos/video |
 
 Every sample story has a headline, standfirst, excerpt, 3+ sections, 5+ paragraphs, a pull quote, one or more inline photographs with captions and credits, tags, a conclusion, a "Sources & further reading" list (real organisations) and related stories. **Sections (7):** Viticulture · Winemaking · Wine Culture · Travel & Regions · Drinks & Mixology · Design & Heritage · Industry & Sustainability — every section has at least one story (Winemaking and Drinks & Mixology have two).
 
@@ -138,7 +138,7 @@ Asset mapping and content-fidelity notes from the original README remain valid (
 Run on dev (`:5173`) and on the production build (`:4173`): **`RESULT: 115 passed, 0 failed`**, no console errors.
 
 - **Feature page:** hero fill animation, fonts, Before/After drag + keyboard, bar-film autoplay/pause/play, **workshop film** (paused by default with poster, plays on click, 1:24 runtime, pause works), **complete game playthrough**, reading-bar nav below the header, light/dark skin, back-to-top.
-- **Magazine:** homepage hero + latest grid (5) + picks + 7 wine category tabs (tab really swaps cards) + "View all" deep link; Categories page 9 stories, 8 chips, filters (Winemaking 2, Travel & Regions 1), empty state, clear filters, search "cellar", URL sync + refresh persistence; article template (headline, sample label, body, headings, pull quote, figure + captions, **photo credits**, **sources list**, hero photo loads, tags, 3 related, prev/next + scroll reset, back link); **all 8 wine articles opened and validated** (headings, paragraphs, quotes, figures, credits, sources, loaded hero photo); header search (open, live results "harvest", Esc, suggestion chip "Cellar", Enter → `/categories?q=…`, empty message); newsletter (error empty, error malformed, success + input cleared); About page (7 sections listed, fictional team note, placeholders); 404; direct load + refresh of an article URL.
+- **Magazine:** homepage hero + latest grid (5) + picks + 7 wine category tabs (tab really swaps cards) + "View all" deep link; Categories page 9 stories, 8 chips, filters (Winemaking 2, Travel & Regions 1), empty state, clear filters, search "cellar", URL sync + refresh persistence; article template (headline, sample label, body, headings, pull quote, figure + captions, **photo credits**, **sources list**, hero photo loads, tags, 3 related, prev/next + scroll reset, back link); **all 8 wine articles opened and validated** (headings, paragraphs, quotes, figures, credits, sources, loaded hero photo); header search (open, live results "harvest", Esc, suggestion chip "Cellar", Enter → `/categories?q=…`, empty message); newsletter (error empty, error malformed, success + input cleared); About page (7 sections listed, 4 team portraits loaded, contact details); 404; direct load + refresh of an article URL.
 - **Mobile 390×844:** feature overflow, reading-bar index overlay, stacked comparator, game at phone width, homepage overflow, mobile menu, search from menu, category chip filter, article & about overflow.
 - **Overflow sweep:** 5 routes × 7 widths (360, 390, 768, 1024, 1280, 1440, 1920) → 0 px.
 - **Reduced motion:** feature fills instant, no hidden reveals, video not autoplaying; homepage content visible without scrolling.
@@ -146,7 +146,7 @@ Run on dev (`:5173`) and on the production build (`:4173`): **`RESULT: 115 passe
 
 ## 8. Limitations
 
-- Sample wine articles are demonstration content; staff names are fictional; newsletter form and social links are placeholders (no backend, nothing is sent or stored). Contact email and desk address are the details supplied for this project.
+- Sample wine articles are demonstration content; newsletter form and social links are placeholders (no backend, nothing is sent or stored). Contact email, desk address and the four team names/portraits on About Us are the details supplied for this project.
 - Photographs are licensed from Wikimedia Commons (CC0 / Public Domain / CC BY); see `docs/image-sources.md` for per-file attribution. Some show identifiable winery names as neutral editorial illustration (no endorsement implied).
 - The Ha Den feature now includes the supplied workshop film in “In the making”; a dedicated bartending/mixing video was not supplied (the bar clip is a looping still-life film used in “Behind the bar”).
 - Hash-based routing was chosen so every route opens and refreshes on any static host without rewrite rules; if clean paths are preferred later, switch `HashRouter` → `BrowserRouter` and add SPA fallback rewrites for the chosen host.

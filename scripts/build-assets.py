@@ -182,9 +182,81 @@ def build_workshop_video() -> None:
             print(f"  {dest.relative_to(ROOT)}  {out.size}  {dest.stat().st_size / 1024:.0f} KB")
 
 
+# Editorial team portraits (about us/ folder) -> 4:5 WebP cards
+TEAM_SPECS = {
+    # output name: (source filename prefix, crop fractions (l, t, r, b))
+    "team-luong-khanh-ngoc": ("Lương Khánh Ngọc", (0.0, 0.097, 1.0, 0.800)),
+    "team-nguyen-ngoc-quyen": ("Nguyễn Ngọc Quyên", (0.218, 0.0, 0.752, 1.0)),
+    "team-nguyen-thu-linh": ("Nguyễn Thu Linh", (0.275, 0.0, 0.725, 1.0)),
+    "team-vu-quynh-chi": ("Vũ Quỳnh Chi", (0.0, 0.194, 1.0, 0.897)),
+}
+
+
+def build_team() -> None:
+    src_dir = ROOT / "about us"
+    if not src_dir.exists():
+        print("  !! missing 'about us' folder")
+        return
+    OUT_IMG.mkdir(parents=True, exist_ok=True)
+    for name, (prefix, (l, t, r, b)) in TEAM_SPECS.items():
+        matches = [p for p in src_dir.iterdir() if p.name.startswith(prefix)]
+        if not matches:
+            print(f"  !! missing team photo: {prefix}")
+            continue
+        im = ImageOps.exif_transpose(Image.open(matches[0])).convert("RGB")
+        w, h = im.size
+        cropped = im.crop((round(l * w), round(t * h), round(r * w), round(b * h)))
+        target_h = round(cropped.width * 5 / 4)
+        if cropped.height > target_h:
+            cropped = cropped.crop((0, 0, cropped.width, target_h))
+        elif cropped.height < target_h - 2:
+            # pad top with a softly blurred extension? keep exact 4:5 by slight width trim instead
+            new_w = round(cropped.height * 4 / 5)
+            cropped = cropped.crop((0, 0, min(cropped.width, new_w), cropped.height))
+        for target_w in (560, 900):
+            out = cropped.resize((target_w, round(target_w * 5 / 4)), Image.Resampling.LANCZOS)
+            dest = OUT_IMG / f"{name}-{target_w}.webp"
+            out.save(dest, "WEBP", quality=82, method=6)
+            print(f"  {dest.relative_to(ROOT)}  {out.size}  {dest.stat().st_size / 1024:.0f} KB")
+
+
+def build_logo() -> None:
+    """Publication logo mark (idk/2.png bean) -> transparent WebP marks + favicon."""
+    src = ROOT / "idk" / "2.png"
+    if not src.exists():
+        print("  !! missing logo source: idk/2.png")
+        return
+    OUT_IMG.mkdir(parents=True, exist_ok=True)
+    im = Image.open(src).convert("RGBA")
+    bbox = im.getbbox()
+    if bbox:
+        pad = 12
+        l, t, r, b = bbox
+        im = im.crop((max(0, l - pad), max(0, t - pad), min(im.width, r + pad), min(im.height, b + pad)))
+    for target_w in (96, 192):
+        out = im.resize((target_w, round(im.height * target_w / im.width)), Image.Resampling.LANCZOS)
+        dest = OUT_IMG / f"logo-bean-{target_w}.webp"
+        out.save(dest, "WEBP", quality=90, method=6)
+        print(f"  {dest.relative_to(ROOT)}  {out.size}  {dest.stat().st_size / 1024:.0f} KB")
+    # favicon: 128 px transparent square with the mark centred
+    size = 128
+    fav = Image.new("RGBA", (size, size), (0, 0, 0, 0))
+    h = 112
+    w = round(im.width * h / im.height)
+    mark = im.resize((w, h), Image.Resampling.LANCZOS)
+    fav.alpha_composite(mark, ((size - w) // 2, (size - h) // 2))
+    fav_path = ROOT / "public" / "favicon.png"
+    fav.save(fav_path, "PNG", optimize=True)
+    print(f"  {fav_path.relative_to(ROOT)}  {fav.size}  {fav_path.stat().st_size / 1024:.0f} KB")
+
+
 if __name__ == "__main__":
     print("Building images…")
     build_images()
+    print("Building logo…")
+    build_logo()
+    print("Building team portraits…")
+    build_team()
     print("Building video…")
     build_video()
     build_workshop_video()

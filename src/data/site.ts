@@ -1,7 +1,7 @@
 /**
- * Publication identity and shared site copy for "Vine & Paper".
+ * Publication identity and shared site copy for "Brewspaper".
  *
- * Vine & Paper is a demo editorial publication: the Ha Den feature is
+ * Brewspaper is a demo editorial publication: the Ha Den feature is
  * reporting-based editorial content, while every other story is clearly
  * labelled sample editorial writing created for this frontend demonstration.
  */
@@ -9,8 +9,8 @@
 export type NavLinkDef = { label: string; to: string; end?: boolean };
 
 export const SITE = {
-  name: "Vine & Paper",
-  wordmark: { first: "Vine", amp: "&", last: "Paper" },
+  name: "Brewspaper",
+  wordmark: { lead: "Brews", accent: "paper" },
   tagline: "An independent journal of wine, vines and the people who make them.",
   description:
     "An independent digital editorial journal about wine, grapes and the people who grow, make, pour and write about them — from vineyard to glass.",
@@ -24,7 +24,7 @@ export const SITE = {
     { label: "Categories", to: "/categories" },
     { label: "About Us", to: "/about" },
   ] as NavLinkDef[],
-  demoNote: "Vine & Paper is a sample publication built as a frontend demonstration.",
+  demoNote: "Brewspaper is a sample publication built as a frontend demonstration.",
   contact: {
     email: "class6group8term127@gmail.com",
     address: "144 Đ. Xuân Thủy, Cầu Giấy, Hà Nội",
@@ -32,12 +32,12 @@ export const SITE = {
   },
   social: ["Instagram", "Facebook", "X"],
   team: [
-    { name: "Mai Nguyen", role: "Editor-in-Chief", initials: "MN" },
-    { name: "Linh Tran", role: "Features Editor", initials: "LT" },
-    { name: "Duc Pham", role: "Visuals & Design", initials: "DP" },
-    { name: "An Le", role: "Culture Correspondent", initials: "AL" },
+    { name: "Lương Khánh Ngọc", photo: "team-luong-khanh-ngoc", widths: [560, 900] },
+    { name: "Nguyễn Ngọc Quyên", photo: "team-nguyen-ngoc-quyen", widths: [560, 900] },
+    { name: "Nguyễn Thu Linh", photo: "team-nguyen-thu-linh", widths: [560, 900] },
+    { name: "Vũ Quỳnh Chi", photo: "team-vu-quynh-chi", widths: [560, 900] },
   ],
-  teamNote: "Sample editorial staff — these names are fictional and used for this demonstration.",
+  teamNote: "The editorial team of Brewspaper.",
   values: [
     {
       title: "Clarity over noise",

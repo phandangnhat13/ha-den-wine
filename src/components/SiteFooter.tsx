@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import { SITE } from "../data/site";
 import { CATEGORIES } from "../data/categories";
 import { prefersReducedMotion } from "../lib/scroll";
+import Picture from "./Picture";
 
 function backToTop() {
   window.scrollTo({ top: 0, behavior: prefersReducedMotion() ? "auto" : "smooth" });
@@ -13,7 +14,20 @@ export default function SiteFooter() {
       <div className="wrap site-ft__top">
         <div className="site-ft__brand">
           <Link to="/" className="site-ft__logo">
-            {SITE.wordmark.first} <em>{SITE.wordmark.amp}</em> {SITE.wordmark.last}
+            <Picture
+              name="logo-bean"
+              widths={[96, 192]}
+              sizes="36px"
+              alt=""
+              width={192}
+              height={257}
+              loading="lazy"
+              className="site-ft__logo-mark"
+            />
+            <span className="site-ft__logo-text">
+              {SITE.wordmark.lead}
+              <em>{SITE.wordmark.accent}</em>
+            </span>
           </Link>
           <p className="site-ft__desc">{SITE.description}</p>
           <p className="site-ft__tiny">{SITE.demoNote}</p>

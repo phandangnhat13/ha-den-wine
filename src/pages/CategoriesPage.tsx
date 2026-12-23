@@ -22,7 +22,7 @@ function SearchGlyph() {
 export default function CategoriesPage() {
   usePageMeta(
     `Categories — ${SITE.name}`,
-    "Browse every story in Vine & Paper by section, or search across the archive.",
+    "Browse every story in Brewspaper by section, or search across the archive.",
   );
 
   const [params, setParams] = useSearchParams();

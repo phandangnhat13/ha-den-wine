@@ -280,7 +280,7 @@ const hashOf = (page) => page.evaluate(() => decodeURIComponent(location.hash));
   // —— Homepage ——
   await page.goto(URL, { waitUntil: "networkidle" });
   await page.waitForTimeout(700);
-  ok((await page.title()).includes("Vine & Paper"), "Home: document title set", await page.title());
+  ok((await page.title()).includes("Brewspaper"), "Home: document title set", await page.title());
   ok(
     (await page.locator(".home-ad__banner").isVisible()) &&
       (await page.locator(".home-ad__label").textContent()) === "Advertisement" &&
@@ -453,7 +453,18 @@ const hashOf = (page) => page.evaluate(() => decodeURIComponent(location.hash));
   ok((await page.locator(".page-title").textContent())?.includes("independent journal"), "About: headline rendered");
   ok((await page.locator(".about-cats li").count()) === 7, "About: seven wine sections listed");
   ok((await page.locator(".value-card").count()) === 4, "About: four editorial values");
-  ok((await page.locator(".team-card").count()) === 4 && /fictional/i.test((await page.locator(".about-note").textContent()) ?? ""), "About: sample team labelled as fictional");
+  await page.locator(".about-team").scrollIntoViewIfNeeded();
+  await page.waitForTimeout(1200);
+  const teamNames = await page.locator(".team-card strong").allTextContents();
+  const teamImgs = await page.locator(".team-card__photo img").evaluateAll((els) => els.map((el) => el.complete && el.naturalWidth > 150));
+  ok(
+    (await page.locator(".team-card").count()) === 4 &&
+      teamImgs.length === 4 &&
+      teamImgs.every(Boolean) &&
+      ["Lương Khánh Ngọc", "Nguyễn Ngọc Quyên", "Nguyễn Thu Linh", "Vũ Quỳnh Chi"].every((n) => teamNames.includes(n)),
+    "About: editorial team shows the 4 supplied portraits with their names",
+    JSON.stringify(teamNames),
+  );
   const contactText = (await page.locator(".about-contact__list").textContent()) ?? "";
   ok(
     contactText.includes("class6group8term127@gmail.com") && contactText.includes("144 Đ. Xuân Thủy, Cầu Giấy, Hà Nội"),

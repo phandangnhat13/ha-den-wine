@@ -129,8 +129,20 @@ export default function SiteHeader() {
 
       <div className="wrap site-hdr__bar">
         <Link to="/" className="site-hdr__logo" aria-label={`${SITE.name} — home`}>
-          <span className="site-hdr__logo-mark" aria-hidden="true" />
-          Vine <em>&amp;</em> Paper
+          <Picture
+            name="logo-bean"
+            widths={[96, 192]}
+            sizes="34px"
+            alt=""
+            width={192}
+            height={257}
+            loading="eager"
+            className="site-hdr__logo-mark"
+          />
+          <span className="site-hdr__logo-text">
+            {SITE.wordmark.lead}
+            <em>{SITE.wordmark.accent}</em>
+          </span>
         </Link>
 
         <nav className="site-hdr__nav" aria-label="Main navigation">

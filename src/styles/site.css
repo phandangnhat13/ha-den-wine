@@ -1,5 +1,5 @@
 /* ————————————————————————————————————————————————————————————————
-   Vine & Paper — publication chrome & homepage
+   Brewspaper — publication chrome & homepage
    Header, search, mobile nav, footer, shared buttons/pills, article cards,
    artwork plates, homepage sections and newsletter.
    ———————————————————————————————————————————————————————————————— */
@@ -185,21 +185,25 @@
   white-space: nowrap;
 }
 
+.site-hdr__logo-text {
+  display: inline-flex;
+  align-items: baseline;
+}
+
 .site-hdr__logo em {
   font-family: var(--font-quote);
   font-style: italic;
   font-weight: 500;
-  font-size: 1.18em;
+  font-size: 1.16em;
   color: var(--burgundy);
-  margin: 0 -0.05em;
+  margin: 0;
 }
 
 .site-hdr__logo-mark {
-  width: 11px;
-  height: 11px;
-  border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
-  background: radial-gradient(circle at 35% 30%, #a34445, #5f2c44);
-  box-shadow: 0 0 0 1px rgba(32, 37, 34, 0.12);
+  display: block;
+  flex: 0 0 auto;
+  width: auto;
+  height: clamp(28px, 2.4vw, 36px);
 }
 
 .site-hdr__nav {
@@ -602,12 +606,27 @@
 }
 
 .site-ft__logo {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
   font-family: var(--font-display);
   font-weight: 600;
   font-size: 28px;
   letter-spacing: -0.02em;
   color: var(--on-dark);
+}
+
+.site-ft__logo-text {
+  display: inline-flex;
+  align-items: baseline;
+}
+
+.site-ft__logo-mark {
+  display: block;
+  flex: 0 0 auto;
+  width: auto;
+  height: 38px;
+  filter: brightness(0) invert(0.93) sepia(0.08);
 }
 
 .site-ft__logo em {
