@@ -458,11 +458,11 @@ const hashOf = (page) => page.evaluate(() => decodeURIComponent(location.hash));
   const teamNames = await page.locator(".team-card strong").allTextContents();
   const teamImgs = await page.locator(".team-card__photo img").evaluateAll((els) => els.map((el) => el.complete && el.naturalWidth > 150));
   ok(
-    (await page.locator(".team-card").count()) === 4 &&
-      teamImgs.length === 4 &&
+    (await page.locator(".team-card").count()) === 6 &&
+      teamImgs.length === 6 &&
       teamImgs.every(Boolean) &&
-      ["Lương Khánh Ngọc", "Nguyễn Ngọc Quyên", "Nguyễn Thu Linh", "Vũ Quỳnh Chi"].every((n) => teamNames.includes(n)),
-    "About: editorial team shows the 4 supplied portraits with their names",
+      ["Lương Khánh Ngọc", "Nguyễn Ngọc Quyên", "Nguyễn Thu Linh", "Vũ Quỳnh Chi", "Đỗ Anh Đức", "Nguyễn Đỗ Vi Thảo"].every((n) => teamNames.includes(n)),
+    "About: editorial team shows the 6 supplied portraits with their names",
     JSON.stringify(teamNames),
   );
   const contactText = (await page.locator(".about-contact__list").textContent()) ?? "";

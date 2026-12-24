@@ -36,6 +36,8 @@ export const SITE = {
     { name: "Nguyễn Ngọc Quyên", photo: "team-nguyen-ngoc-quyen", widths: [560, 900] },
     { name: "Nguyễn Thu Linh", photo: "team-nguyen-thu-linh", widths: [560, 900] },
     { name: "Vũ Quỳnh Chi", photo: "team-vu-quynh-chi", widths: [560, 900] },
+    { name: "Đỗ Anh Đức", photo: "team-do-anh-duc", widths: [560, 900] },
+    { name: "Nguyễn Đỗ Vi Thảo", photo: "team-nguyen-do-vi-thao", widths: [560, 900] },
   ],
   teamNote: "The editorial team of Brewspaper.",
   values: [

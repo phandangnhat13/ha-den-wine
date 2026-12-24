@@ -107,7 +107,7 @@ export const PERSPECTIVE = {
         text: "Regular buyers say its sweet, syrupy flavor softens the alcohol's kick.",
       },
       {
-        label: "Closer to ru ngam",
+        label: "Closer to ruou ngam",
         text: "Both the bartender and a reporter agreed it drank far closer to traditional Vietnamese steeped liquor (ru ngam) than wine.",
       },
     ],

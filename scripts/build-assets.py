@@ -189,6 +189,8 @@ TEAM_SPECS = {
     "team-nguyen-ngoc-quyen": ("Nguyễn Ngọc Quyên", (0.218, 0.0, 0.752, 1.0)),
     "team-nguyen-thu-linh": ("Nguyễn Thu Linh", (0.275, 0.0, 0.725, 1.0)),
     "team-vu-quynh-chi": ("Vũ Quỳnh Chi", (0.0, 0.194, 1.0, 0.897)),
+    "team-do-anh-duc": ("Đỗ Anh Đức", (0.0, 0.06, 1.0, 0.8933)),
+    "team-nguyen-do-vi-thao": ("Nguyễn Đỗ Vi Thảo", (0.0, 0.04, 1.0, 0.7436)),
 }
 
 
